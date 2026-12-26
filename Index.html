@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>2027 義大利南部・阿瑪菲・西西里島｜住宿指南專頁 (一間飯店一頁)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #122643;
+      --terracotta: #C85A32;
+      --terracotta-soft: #FDF1EC;
+      --olive: #4A6B53;
+      --olive-soft: #EEF4F0;
+      --ochre: #D9822B;
+      --ochre-soft: #FEF6EC;
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --text-muted: #6B7280;
+      --border: #E5E0D8;
+      --shadow: 0 6px 20px rgba(27, 54, 93, 0.07);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 clamp(12px, 2vw, 28px);
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #FFF;
+      padding: 20px 0 16px;
+      border-bottom: 4px solid var(--terracotta);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .title-group h1 {
+      font-size: clamp(1.22rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .title-group p {
+      font-size: 0.86rem;
+      color: #CBD5E1;
+      margin-top: 4px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--terracotta); color: #FFF; }
+    .btn-primary:hover { background: #B34D27; }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,0.1);
+      color: #FFF;
+      border-color: rgba(255,255,255,0.28);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.2); }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: #F3EFEA; }
+
+    .btn-sm { padding: 5px 10px; font-size: 0.77rem; }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 360px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 34px 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: #FAF8F5;
+      color: var(--text);
+    }
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #FFF;
+      box-shadow: 0 0 0 3px rgba(27,54,93,0.1);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill.active {
+      background: var(--navy);
+      color: #FFF;
+      border-color: var(--navy);
+    }
+
+    .sync-chip {
+      font-size: 0.75rem;
+      color: var(--olive);
+      background: var(--olive-soft);
+      border: 1px solid #C8DACD;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 600;
+    }
+
+    /* Main */
+    main { padding: 18px 0 48px; }
+
+    /* Page Pager Strip */
+    .pager-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pager-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-indicator {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.96rem;
+    }
+
+    .page-tabs {
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 2px;
+    }
+
+    .page-tab {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FAF8F5;
+      color: var(--text);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .page-tab:hover { background: #F0EAE0; }
+    .page-tab.active {
+      background: var(--terracotta);
+      color: #FFF;
+      border-color: var(--terracotta);
+    }
+    .page-tab.pending {
+      border-color: #93C5FD;
+      background: #EFF6FF;
+      color: #1E40AF;
+    }
+    .page-tab.pending.active {
+      background: #1D4ED8;
+      color: #FFF;
+      border-color: #1D4ED8;
+    }
+
+    /* Single Hotel Sheet (Two-Column Split) */
+    .hotel-page-sheet {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .hotel-page-sheet { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Hero Banner inside Left Col */
+    .hotel-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #244575 100%);
+      color: #FFF;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hotel-hero.is-train {
+      background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 100%);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-id { background: var(--terracotta); color: #FFF; }
+    .badge-day { background: rgba(255,255,255,0.18); color: #FFF; }
+    .badge-confirmed { background: #DCFCE7; color: #166534; }
+    .badge-pending { background: #DBEAFE; color: #1E40AF; }
+    .badge-warn { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+
+    .hotel-hero h2 {
+      font-size: clamp(1.3rem, 2.1vw, 1.7rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      color: #E2E8F0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hero-address {
+      margin-top: 10px;
+      padding: 8px 11px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #F8FAFC;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Info Grid */
+    .section-subtitle {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #F1EDE6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 540px) {
+      .booking-grid { grid-template-columns: 1fr; }
+    }
+
+    .info-cell {
+      background: #FAF8F5;
+      border: 1px solid #ECE7DF;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .info-cell.span-2 { grid-column: 1 / -1; }
+
+    .info-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .info-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    .info-val.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+    }
+
+    .price-highlight {
+      color: var(--terracotta);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .alert-box {
+      background: var(--ochre-soft);
+      border: 1px solid rgba(217,130,43,0.35);
+      border-left: 4px solid var(--ochre);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: #7C3F0B;
+      margin-bottom: 14px;
+    }
+
+    .intro-text {
+      font-size: 0.89rem;
+      color: var(--text);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag-chip {
+      background: var(--olive-soft);
+      color: var(--olive);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .tag-chip.warn { background: #FEE2E2; color: #B91C1C; }
+
+    .transfer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .transfer-list li {
+      background: #F8F6F2;
+      border: 1px solid #ECE7DF;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+    }
+    .transfer-list strong { color: var(--navy); }
+
+    /* Right Column: Map + Attractions */
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .map-mode-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .map-mode-btns .btn.active {
+      background: var(--navy);
+      color: #FFF;
+      border-color: var(--navy);
+    }
+
+    .map-status-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: #F3EFEA;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .map-status-note.live {
+      color: #166534;
+      background: #DCFCE7;
+    }
+
+    #hotelMapCanvas {
+      width: 100%;
+      height: clamp(320px, 46vh, 460px);
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background: #E8F2F8;
+      margin-bottom: 10px;
+      z-index: 1;
+    }
+
+    .repin-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .repin-row input {
+      flex: 1;
+      min-width: 170px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      background: #FAF8F5;
+    }
+
+    /* Attraction Distance Table */
+    .poi-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .poi-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FAF9F6;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .poi-item:hover { background: #F3ECE2; }
+    .poi-item.selected {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+    }
+
+    .poi-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFF;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .poi-item.selected .poi-num { background: var(--terracotta); }
+
+    .poi-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .poi-meta {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .poi-dist {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--olive);
+      margin-top: 2px;
+    }
+
+    /* Overview Index View */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-card.accent { border-top-color: var(--terracotta); }
+    .kpi-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; color: var(--navy); margin-top: 3px; }
+    .kpi-sub { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
+
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    .index-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .index-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--terracotta);
+    }
+
+    .index-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .index-card h3 {
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 6px 0 4px;
+    }
+
+    .index-card-info {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .index-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+    }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #FFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Leaflet custom pin */
+    .lf-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #FFF;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #FFF;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+    }
+    .lf-pin.hotel { background: #EA4335; width: 32px; height: 32px; font-size: 14px; }
+    .lf-pin.poi { background: #1B365D; }
+    .lf-pin.poi.selected { background: #C85A32; transform: scale(1.18); }
+
+    /* Print container hidden on screen */
+    #printAllContainer { display: none; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #FFF; font-size: 10pt; color: #111; }
+      header, .toolbar, .pager-card, .no-print, .toast { display: none !important; }
+      body.print-all #mainInteractiveArea { display: none !important; }
+      body.print-all #printAllContainer { display: block !important; }
+      .print-sheet {
+        page-break-after: always;
+        break-after: page;
+        border: 1px solid #D1D5DB;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+      .print-sheet:last-child { page-break-after: auto; break-after: auto; }
+      .print-sheet-header {
+        background: #1B365D !important;
+        color: #FFF !important;
+        padding: 12px 14px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+        font-size: 9pt;
+      }
+      .print-table th, .print-table td {
+        border: 1px solid #CBD5E1;
+        padding: 6px 8px;
+        text-align: left;
+      }
+      .print-table th {
+        background: #F4F1EA !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hotel-page-sheet { display: block !important; }
+      #hotelMapCanvas { height: 280px !important; }
+      .poi-list { max-height: none !important; overflow: visible !important; }
+      .card, .hotel-hero { box-shadow: none !important; break-inside: avoid; }
+      .hotel-hero, .badge, .tag-chip, .alert-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .btn { padding: 7px 10px; font-size: 0.78rem; }
+      .card { padding: 14px; }
+      .hotel-hero { padding: 16px; }
+      .poi-item { grid-template-columns: 24px minmax(0, 1fr); }
+      .poi-item .poi-actions { grid-column: 1 / -1; justify-self: end; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="no-print">
+    <div class="container header-top">
+      <div class="title-group">
+        <h1>🏨 2027 義大利南部・阿瑪菲・西西里島｜住宿指南專頁</h1>
+        <p>2027/06/11 (五) – 06/26 (六) ｜ 13 晚飯店公寓 ＋ 1 晚夜行臥鋪火車渡輪 ｜ 一間飯店一頁・Google Maps 景點距離查詢</p>
+      </div>
+      <div class="action-bar">
+        <button class="btn btn-outline-light" id="btnToggleView" onclick="toggleOverview()">📑 目錄總覽</button>
+        <button class="btn btn-outline-light" onclick="triggerImport()">📥 匯入 JSON</button>
+        <button class="btn btn-outline-light" onclick="printSinglePage()">📄 列印此頁</button>
+        <button class="btn btn-primary" onclick="printAllPages()">🖨️ A4 列印全部 (11頁)</button>
+        <button class="btn btn-outline-light" id="btnFullscreen" onclick="toggleFullscreen()">⛶ 全螢幕</button>
+        <input type="file" id="jsonFileInput" accept=".json" style="display:none" onchange="handleImportJSON(event)" />
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar no-print">
+    <div class="container toolbar-row">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜尋飯店、城市、確認碼、景點或備註..." oninput="handleSearch()" />
+        <button class="search-clear" id="searchClear" onclick="clearSearch()" title="清除搜尋">✕</button>
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" onclick="setFilter('all', this)">全部 (11)</button>
+        <button class="pill" onclick="setFilter('confirmed', this)">🟢 已確認</button>
+        <button class="pill" onclick="setFilter('pending', this)">🔵 待訂/確認</button>
+        <button class="pill" onclick="setFilter('breakfast', this)">☕ 含早餐</button>
+        <button class="pill" onclick="setFilter('noElevator', this)">🧳 無電梯/提醒</button>
+      </div>
+      <div class="sync-chip" id="syncStatusChip">1 EUR = 35.36 ｜ 1 JPY = 0.205 TWD</div>
+    </div>
+  </div>
+
+  <main class="container" id="mainInteractiveArea">
+    <!-- Directory / Overview -->
+    <section id="viewOverview" style="display:none;">
+      <div class="kpi-strip" id="kpiStrip"></div>
+      <div class="index-grid" id="indexGrid"></div>
+    </section>
+
+    <!-- One Hotel Per Page Detail View -->
+    <section id="viewDetail">
+      <div class="pager-card no-print">
+        <div class="pager-top">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-secondary btn-sm" id="btnPrev" onclick="stepHotel(-1)">← 上一間</button>
+            <span class="page-indicator" id="pageIndicator">第 1 / 11 頁</span>
+            <button class="btn btn-secondary btn-sm" id="btnNext" onclick="stepHotel(1)">下一間 →</button>
+          </div>
+          <span style="font-size:0.78rem; color:var(--text-muted);">提示：支援鍵盤 ← → 切換頁面、F 鍵全螢幕</span>
+        </div>
+        <div class="page-tabs" id="pageTabs"></div>
+      </div>
+
+      <div id="detailContent"></div>
+    </section>
+  </main>
+
+  <!-- A4 Print All Container -->
+  <div id="printAllContainer"></div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 與主行程網頁共用同一個 localStorage Key，若同網域會自動同步最新金額、確認編號與匯率
+    const STORAGE_KEY = 'EUR_2027_MIL_SIL_MIL_V3_NAPOLI_south0616';
+    const CUSTOM_LOC_KEY = 'EUR_2027_HOTEL_CUSTOM_LOCATIONS_V1';
+    const GMAPS_KEY = 'AIzaSyDXW9YFUS1JxPaEddDJLTZmVoASKbMeFHA';
+
+    const DEFAULT_RATES = { EUR: 35.36, JPY: 0.205, TWD: 1 };
+
+    // 住宿基礎資料（直接取自行程檔 DEFAULT_DATA.hotels）
+    const DEFAULT_HOTELS = [
+      { id: 's1', dates: '6/11 – 6/12', nights: 1, city: '東京羽田', name: '東橫INN 東京羽田機場2號店', code: '', room: '雙人房 x 3間', breakfast: 'V', freeCancel: '', status: 'confirmed', statusText: '🟢 已確認', currency: 'JPY', amount: 39000 },
+      { id: 's2', dates: '6/12 – 6/13', nights: 1, city: '哥本哈根 (丹麥)', name: 'City Hotel Nebo (尼波城市酒店)', code: 'ORD0033714792', room: '經濟雙人床房(帶公共浴室) × 3間', breakfast: 'V', freeCancel: '2027/06/11 20:00 前', status: 'confirmed', statusText: '🟢 已確認', currency: 'TWD', amount: 13683 },
+      { id: 's3', dates: '6/13 – 6/14', nights: 1, city: '巴里 Bari', name: 'bariairport', code: '6651.598.706', room: '共 3 間：豪華客房 × 1、特大雙人床房 × 1、舒適四人房 × 1', breakfast: '', freeCancel: '豪華/四人 05/29；特大雙人 06/09', status: 'confirmed', statusText: '🟢 已確認', currency: 'EUR', amount: 277.05 },
+      { id: 's3b', dates: '6/14 – 6/15', nights: 1, city: '巴里 Bari', name: 'Hotel Excelsior Bari', code: '6907.106.119', room: '共 3 間：雙床房 × 2、雙人房 × 1', breakfast: 'V', freeCancel: '2027/06/11 前', status: 'confirmed', statusText: '🟢 已確認', currency: 'EUR', amount: 531.30 },
+      { id: 's4', dates: '6/15 – 6/16', nights: 1, city: '馬泰拉 Matera', name: 'Al Primo Vico', code: '6985.586.604', room: '雙人房-附陽台(特大雙人床) × 3間', breakfast: 'V', freeCancel: '2027/06/13 23:59 前', status: 'confirmed', statusText: '🟢 已確認', currency: 'EUR', amount: 326.37 },
+      { id: 's5', dates: '6/16 – 6/18', nights: 2, city: '索倫托 Sorrento', name: 'Casa Sorrentina', code: '5580.701.994', room: '共 2 間：四人房 × 1、高級雙人房 × 1', breakfast: 'V', freeCancel: '2027/05/26 前', status: 'confirmed', statusText: '🟢 已確認', currency: 'EUR', amount: 931.64 },
+      { id: 's6', dates: '6/18 – 6/19', nights: 1, city: '拿坡里 Napoli', name: 'H22 Hotel', code: '5639.855.952', room: '小型雙人房(標準雙人床 131-150cm) × 3間', breakfast: '', freeCancel: '2027/06/14 23:59 前', status: 'confirmed', statusText: '🟢 已確認', currency: 'EUR', amount: 357.00 },
+      { id: 's7', dates: '6/19 – 6/20', nights: 1, city: '夜行臥鋪火車', name: 'Trenitalia Intercity Notte 1955', code: '', room: 'Vagone Letto 雙人臥鋪包廂 × 3間', breakfast: 'V', freeCancel: '', status: 'pending', statusText: '🔵 待確認', currency: 'EUR', amount: 0 },
+      { id: 's8', dates: '6/20 – 6/21', nights: 1, city: '陶爾米納 Taormina', name: 'Innpiero', code: '6280.977.054', room: '共 3 間：雙人房-附陽台 × 1、豪華雙人或雙床房 × 2', breakfast: 'V', freeCancel: '2027/06/13 前', status: 'confirmed', statusText: '🟢 已確認', currency: 'EUR', amount: 347.50 },
+      { id: 's9', dates: '6/21 – 6/22', nights: 1, city: '巴勒莫 Palermo', name: 'White', code: '6651.509.514', room: '共 3 間：高級特大床房 × 1、雙人房-附陽台 × 1、雙人房 × 1', breakfast: 'V', freeCancel: '2027/06/19 前', status: 'confirmed', statusText: '🟢 已確認', currency: 'EUR', amount: 296.66 },
+      { id: 's10', dates: '6/22 – 6/25', nights: 3, city: '米蘭 Milan', name: 'Easylife - Milano - Schiaparelli 2 - Centrale', code: '5832.112.519', room: '公寓 × 1間 (6位成人，附廚房/洗衣機/露台)', breakfast: '', freeCancel: '2027/06/15 前', status: 'confirmed', statusText: '🟢 已確認', currency: 'EUR', amount: 1211.96 }
+    ];
+
+    // 每間飯店的介紹、注意事項、交通接駁與周邊景點關聯資料
+    // 註：所有座標均標示為「區域參考座標」，開啟後若 Google Maps 金鑰授權正常會自動即時定位並計算實際路線距離
+    const HOTEL_GUIDES = {
+      s1: {
+        dayRange: 'D1',
+        type: '商務飯店／機場過境',
+        country: '日本',
+        mapQuery: 'Toyoko Inn Tokyo Haneda Airport No. 2, Ota City, Tokyo, Japan',
+        approxLat: 35.5523, approxLng: 139.7495,
+        approxZoom: 13,
+        noElevatorFlag: false,
+        intro: 'D1 台北松山飛抵東京羽田 T3 的過境住宿點，方便 6 人團體晚間抵達後快速休息，並於隔日 D2 上午前往羽田 T3 銜接 SAS SK984 長程航段。',
+        highlights: ['羽田機場免費接駁巴士', '雙人房 × 3 間', '含早餐'],
+        alert: '訂房表尚未填入確認編號與免費取消期限，出發前建議補齊並確認羽田 T3 夜間接駁巴士時刻與上車位置。',
+        paymentNote: '依原始訂房訂單確認',
+        transfers: [
+          { label: 'D1 抵達', text: '長榮航空 BR190（TSA 16:20 → HND T3 20:20），辦理入境後搭接駁車至飯店。' },
+          { label: 'D2 出發', text: '一早前往羽田機場 T3 報到，搭 SAS SK984 商務艙（11:05 → CPH 17:30）。' }
+        ],
+        pois: [
+          { name: '羽田機場第3航廈 (國際線 T3)', query: 'Haneda Airport Terminal 3, Tokyo, Japan', lat: 35.5446, lng: 139.7686, mode: 'DRIVING', category: '航空樞紐', note: 'D1 入境、D2 國際線報到航廈' },
+          { name: '羽田機場第1／第2航廈', query: 'Haneda Airport Terminal 2, Tokyo, Japan', lat: 35.5494, lng: 139.7845, mode: 'DRIVING', category: '航空樞紐', note: '國內線轉乘與接駁範圍' },
+          { name: '京急大鳥居站 (Otorii)', query: 'Otorii Station, Tokyo, Japan', lat: 35.5526, lng: 139.7418, mode: 'WALKING', category: '大眾運輸', note: '前往市區或補買補給品方便' }
+        ]
+      },
+      s2: {
+        dayRange: 'D2',
+        type: '城市飯店／過境停留',
+        country: '丹麥',
+        mapQuery: 'City Hotel Nebo, Copenhagen, Denmark',
+        approxLat: 55.6716, approxLng: 12.5625,
+        approxZoom: 13,
+        noElevatorFlag: false,
+        intro: '位於哥本哈根中央車站周邊的城市過境飯店，方便從 CPH 機場搭火車進市區（約 15 分鐘），傍晚可輕鬆步行前往蒂沃利花園或新港運河調整時差。',
+        highlights: ['近中央車站', '06/13 含早餐', '經濟雙人房(共用浴室)'],
+        alert: '此預訂房型為「帶公共浴室」，出發前請先讓 6 位同行團員了解；另請在羽田報到時確認託運行李是否需於 CPH 提領。',
+        paymentNote: '確認編號 ORD0033714792（TWD 13,683，免費取消至 2027/06/11 20:00 前）',
+        transfers: [
+          { label: 'D2 抵達', text: 'SAS SK984（17:30 抵 CPH），搭機場火車約 15 分鐘抵達哥本哈根中央車站。' },
+          { label: 'D3 出發', text: '搭火車返回 CPH 機場，轉乘 SAS SK687（17:00 → 米蘭 MXP T1 19:10）。' }
+        ],
+        pois: [
+          { name: '哥本哈根中央車站 (København H)', query: 'Copenhagen Central Station, Denmark', lat: 55.6728, lng: 12.5646, mode: 'WALKING', category: '交通樞紐', note: '機場火車進站與隔日回機場起點' },
+          { name: '蒂沃利花園 (Tivoli Gardens)', query: 'Tivoli Gardens, Copenhagen, Denmark', lat: 55.6737, lng: 12.5681, mode: 'WALKING', category: '主要景點', note: 'D2 傍晚市區散步推薦' },
+          { name: '新港運河區 (Nyhavn)', query: 'Nyhavn, Copenhagen, Denmark', lat: 55.6798, lng: 12.5897, mode: 'WALKING', category: '主要景點', note: 'D2 晚餐與運河散步調整時差' },
+          { name: '哥本哈根機場 (CPH)', query: 'Copenhagen Airport, Denmark', lat: 55.6180, lng: 12.6508, mode: 'DRIVING', category: '航空樞紐', note: 'D2 入境、D3 飛米蘭 MXP' }
+        ]
+      },
+      s3: {
+        dayRange: 'D3',
+        type: '機場周邊民宿／住宿',
+        country: '義大利',
+        mapQuery: 'bariairport, Bari, Italy',
+        approxLat: 41.1370, approxLng: 16.7606,
+        approxZoom: 12,
+        noElevatorFlag: false,
+        intro: 'D3 深夜飛抵巴里機場（BRI）後的落地首晚住宿，減少深夜拉大行李進巴里市區的移動壓力。6/14 一早退房後即換宿至巴里市區的 Hotel Excelsior Bari。',
+        highlights: ['近巴里機場 BRI', '深夜抵達過渡', '3間不同房型'],
+        alert: 'easyJet U23531 預計 23:45 深夜抵達，務必事先通知 bariairport 晚到入住時間！另需特別留意分兩階段免費取消期限：豪華/四人房 05/29 前；特大雙人房 06/09 前。',
+        paymentNote: '不含早餐｜需確認夜間機場接駁（t2 估算 €95／6人）',
+        transfers: [
+          { label: 'D3 深夜抵達', text: 'MXP T2 轉搭 easyJet U23531（22:05–23:45，尚待訂票），接機前往住宿。' },
+          { label: 'D4 換飯店', text: '退房後請包車司機先載 6 件大行李至 Hotel Excelsior Bari 寄放，再出發一日遊。' }
+        ],
+        pois: [
+          { name: '巴里機場 (Bari Airport, BRI)', query: 'Bari Karol Wojtyła Airport, Italy', lat: 41.1375, lng: 16.7606, mode: 'DRIVING', category: '航空樞紐', note: 'D3 23:45 抵達機場' },
+          { name: 'Hotel Excelsior Bari (隔日飯店)', query: 'Hotel Excelsior Bari, Bari, Italy', lat: 41.1171, lng: 16.8719, mode: 'DRIVING', category: '行程節點', note: 'D4 早上先送 6 件大行李去寄放' },
+          { name: '巴里中央車站 (Bari Centrale)', query: 'Bari Centrale, Italy', lat: 41.1179, lng: 16.8699, mode: 'DRIVING', category: '交通樞紐', note: '巴里市區核心交通點' },
+          { name: '巴里老城區 (Bari Vecchia)', query: 'Bari Vecchia, Bari, Italy', lat: 41.1302, lng: 16.8703, mode: 'DRIVING', category: '主要景點', note: '普利亞海濱古城街區' }
+        ]
+      },
+      s3b: {
+        dayRange: 'D4',
+        type: '星級市區飯店',
+        country: '義大利',
+        mapQuery: 'Hotel Excelsior Bari, Bari, Italy',
+        approxLat: 41.1171, approxLng: 16.8719,
+        approxZoom: 12,
+        noElevatorFlag: false,
+        intro: 'D4 作為巴里雙鎮一日遊（懸崖小鎮 Polignano a Mare 與蘑菇村 Alberobello）的行李基地飯店。先卸行李再輕裝出發包車，晚上回到市區好好休息並享用隔天早餐。',
+        highlights: ['巴里市區交通基地', '雙床房×2＋雙人房×1', '含早餐'],
+        alert: '備註為「現場付款」，請備妥信用卡或歐元；另外 D4 退房舊住宿（bariairport）後別忘了提前與飯店確認可否上午寄放 6 件大行李。',
+        paymentNote: '含早餐｜現場付款｜免費取消至 2027/06/11 前',
+        transfers: [
+          { label: 'D4 一日遊', text: '6 人包車 8 小時往返（t3 估算 €420）：巴里 → 波利尼亞諾 (約35m) → 阿爾貝羅貝洛 (約35m) → 17:30 返飯店。' },
+          { label: 'D5 跨城', text: '09:30 包車點對點直送馬泰拉洞穴飯店最近平面道路（約 1 小時，t4 估算 €160）。' }
+        ],
+        pois: [
+          { name: '巴里中央車站 (Bari Centrale)', query: 'Bari Centrale, Italy', lat: 41.1179, lng: 16.8699, mode: 'WALKING', category: '交通樞紐', note: '飯店附近主要鐵路與巴士樞紐' },
+          { name: '聖尼古拉教堂／巴里老城', query: 'Basilica di San Nicola, Bari, Italy', lat: 41.1302, lng: 16.8703, mode: 'WALKING', category: '主要景點', note: '傍晚返抵巴里後可散步造訪' },
+          { name: '波利尼亞諾阿馬雷懸崖海灘', query: 'Lama Monachile, Polignano a Mare, Italy', lat: 40.9961, lng: 17.2181, mode: 'DRIVING', category: 'D4 景點', note: '上午包車出發（車程約 35 分）' },
+          { name: '阿爾貝羅貝洛蘑菇屋聚落', query: 'Trulli di Alberobello, Italy', lat: 40.7864, lng: 17.2409, mode: 'DRIVING', category: 'D4 景點', note: '下午包車遊覽（距上站約 35 分）' }
+        ]
+      },
+      s4: {
+        dayRange: 'D5',
+        type: '特色旅宿／石窟古城區',
+        country: '義大利',
+        mapQuery: 'Al Primo Vico, Matera, Italy',
+        approxLat: 40.6663, approxLng: 16.6043,
+        approxZoom: 14,
+        noElevatorFlag: true,
+        intro: '位於千年石灰岩山城馬泰拉（Matera），已訂 3 間附陽台的特大雙人床房。入住此區最方便走訪 Sasso Barisano、馬泰拉主教堂與傍晚的薩西石窟萬家燈火夜景。',
+        highlights: ['附陽台特大雙人床×3間', '含早餐', '無電梯注意'],
+        alert: '⚠️ 無電梯提醒：行程註記為「無電梯」且山城多階梯石板路。請包車司機務必開至離住宿最近的平面道路卸行李，建議 6 人出發前分配好或帶輕便過夜包。',
+        paymentNote: '含早餐｜確認編號 6985.586.604｜免費取消至 2027/06/13 23:59 前',
+        transfers: [
+          { label: 'D5 抵達', text: '09:30 由巴里包車出發，約 1 小時直送馬泰拉（t4 估算 €160）。' },
+          { label: 'D6 出發', text: '08:00 NCC 8–9 人座長軸包車前往龐貝古城 Porta Marina（約 3 小時，行李留車上由司機看守）。' }
+        ],
+        pois: [
+          { name: 'Sasso Barisano 石窟區', query: 'Sasso Barisano, Matera, Italy', lat: 40.6685, lng: 16.6085, mode: 'WALKING', category: 'D5 景點', note: '中午探索北側石窟區' },
+          { name: 'Palombaro Lungo 地下蓄水池', query: 'Palombaro Lungo, Matera, Italy', lat: 40.6673, lng: 16.6062, mode: 'WALKING', category: 'D5 景點', note: '老城廣場旁必訪地下遺跡' },
+          { name: '馬泰拉主教座堂', query: 'Cattedrale di Matera, Italy', lat: 40.6666, lng: 16.6114, mode: 'WALKING', category: 'D5 景點', note: '制高點俯瞰薩西石窟地貌' },
+          { name: 'Sasso Caveoso 洞穴區', query: 'Sasso Caveoso, Matera, Italy', lat: 40.6634, lng: 16.6105, mode: 'WALKING', category: 'D5 景點', note: '傍晚欣賞古城石窟夜景' },
+          { name: 'Murgia Timone 觀景台', query: 'Belvedere di Murgia Timone, Matera, Italy', lat: 40.6684, lng: 16.6202, mode: 'DRIVING', category: 'D5 景點', note: '對岸峽谷遠眺日落與燈火' }
+        ]
+      },
+      s5: {
+        dayRange: 'D6–D7（連住2晚）',
+        type: '民宿／徒步區住宿',
+        country: '義大利',
+        mapQuery: 'Casa Sorrentina, Sorrento, Italy',
+        approxLat: 40.6263, approxLng: 14.3758,
+        approxZoom: 13,
+        noElevatorFlag: true,
+        intro: '連續入住 2 晚的蘇連多基地，免去每日搬行李之苦！安排 D6 龐貝參觀後傍晚賞夕陽，D7 輕裝包車跑阿瑪菲海岸（波西塔諾、阿瑪菲、拉維洛），D8 晨間逛完喬凡娜女王浴場再赴拿坡里。',
+        highlights: ['連住 2 晚免換宿', '含早餐', '徒步區無電梯'],
+        alert: '⚠️ 三項重點確認：(1) 僅訂 2 間（四人房×1＋高級雙人×1），待辦 td4 提醒再次向住宿確認可入住 6 位成人與實際床位配置；(2) 位於徒步區且無電梯，NCC 包車需確認最近下車點；(3) 免費取消期限較早（2027/05/26 前）。',
+        paymentNote: '含早餐｜2 晚合計 EUR 931.64（約每人 NT$ 5,490）',
+        transfers: [
+          { label: 'D6 抵達', text: '龐貝古城逛完與午餐後，NCC 包車約 45 分鐘抵達蘇連多（t5 整日估算 €650）。' },
+          { label: 'D7 一日遊', text: '阿瑪菲海岸包車一日遊 9–10 小時（t6 估算 €550），無大行李輕裝出發。' },
+          { label: 'D8 離開', text: '11:30 退房包車直達拿坡里 H22 Hotel（約 1 小時 15 分，t7 估算 €180）。' }
+        ],
+        pois: [
+          { name: 'Villa Comunale 公園', query: 'Villa Comunale di Sorrento, Italy', lat: 40.6285, lng: 14.3753, mode: 'WALKING', category: 'D6 景點', note: '17:30 遠眺維蘇威火山夕陽' },
+          { name: 'Corso Italia 主街', query: 'Corso Italia, Sorrento, Italy', lat: 40.6260, lng: 14.3765, mode: 'WALKING', category: '美食購物', note: 'D6 晚餐、檸檬伴手禮採買' },
+          { name: '喬凡娜女王浴場', query: 'Bagni della Regina Giovanna, Sorrento, Italy', lat: 40.6334, lng: 14.3543, mode: 'DRIVING', category: 'D8 景點', note: 'D8 早上散步點' },
+          { name: '龐貝古城 Porta Marina', query: 'Pompeii Archaeological Park Porta Marina, Italy', lat: 40.7485, lng: 14.4820, mode: 'DRIVING', category: 'D6 景點', note: 'D6 前往蘇連多前停靠（約45m）' },
+          { name: '波西塔諾 (Positano)', query: 'Positano, Italy', lat: 40.6281, lng: 14.4850, mode: 'DRIVING', category: 'D7 景點', note: 'D7 阿瑪菲包車首站（約1h）' },
+          { name: '福羅瑞峽灣大橋', query: 'Fiordo di Furore, Italy', lat: 40.6130, lng: 14.5572, mode: 'DRIVING', category: 'D7 景點', note: 'D7 沿途快拍停靠點' },
+          { name: '阿瑪菲主教座堂', query: 'Duomo di Amalfi, Italy', lat: 40.6345, lng: 14.6029, mode: 'DRIVING', category: 'D7 景點', note: 'D7 午餐與手工紙店散策' },
+          { name: '拉維洛魯佛羅別墅', query: 'Villa Rufolo, Ravello, Italy', lat: 40.6487, lng: 14.6124, mode: 'DRIVING', category: 'D7 景點', note: 'D7 山城海景別墅花園' }
+        ]
+      },
+      s6: {
+        dayRange: 'D8',
+        type: '設計／市區飯店',
+        country: '義大利',
+        mapQuery: 'H22 Hotel, Naples, Italy',
+        approxLat: 40.8518, approxLng: 14.2681,
+        approxZoom: 13,
+        noElevatorFlag: false,
+        intro: 'D8 從蘇連多包車直達放行李，開啟拿坡里老城披薩與海濱古堡之旅。D9 退房後白天將 6 件大行李寄放櫃檯，晚間再分搭 2 台計程車至 Napoli Centrale 搭夜行臥鋪火車。',
+        highlights: ['小型雙人房×3間', '無早餐', '現場付款'],
+        alert: '三大提醒：(1) 房型為小型雙人房（床寬 131–150 cm）且不含早餐、現場付款；(2) 待辦 td3 提醒事先確認 D9 退房後能否將 6 件大行李寄放到傍晚 17:30；(3) 留意老城區夜間返店安全。',
+        paymentNote: '無早餐｜現場付款｜免費取消至 2027/06/14 23:59 前',
+        transfers: [
+          { label: 'D8 抵達', text: '11:30 蘇連多退房，NCC 包車約 1 小時 15 分直達飯店（t7 估算 €180）。' },
+          { label: 'D9 離開', text: '17:30 回飯店領行李，分搭 2 台計程車往 Napoli Centrale（t8 估算 €40），候車搭 ICN 1955。' }
+        ],
+        pois: [
+          { name: '拿坡里中央車站 (Napoli Centrale)', query: 'Napoli Centrale, Naples, Italy', lat: 40.8529, lng: 14.2727, mode: 'DRIVING', category: '交通樞紐', note: 'D9 晚間搭夜行臥鋪火車處' },
+          { name: '拿坡里國家考古博物館 (MANN)', query: 'Museo Archeologico Nazionale di Napoli, Italy', lat: 40.8534, lng: 14.2505, mode: 'WALKING', category: 'D9 景點', note: 'D9 上午欣賞龐貝真品壁畫' },
+          { name: '聖塞維諾小堂', query: 'Museo Cappella Sansevero, Naples, Italy', lat: 40.8492, lng: 14.2549, mode: 'WALKING', category: 'D9 景點', note: '《蒙紗的基督》，需提早預約' },
+          { name: 'Da Michele 披薩名店', query: 'L Antica Pizzeria da Michele, Naples, Italy', lat: 40.8498, lng: 14.2633, mode: 'WALKING', category: 'D8 美食', note: 'D8 正宗拿坡里披薩候選' },
+          { name: '翁貝托一世拱廊', query: 'Galleria Umberto I, Naples, Italy', lat: 40.8384, lng: 14.2495, mode: 'WALKING', category: 'D8 景點', note: 'D8 下午經典建築巡禮' },
+          { name: '平民表決廣場', query: 'Piazza del Plebiscito, Naples, Italy', lat: 40.8359, lng: 14.2485, mode: 'WALKING', category: 'D8 景點', note: '拿坡里代表性地標廣場' },
+          { name: '蛋堡海濱 (Castel dell\'Ovo)', query: 'Castel dell Ovo, Naples, Italy', lat: 40.8282, lng: 14.2475, mode: 'WALKING', category: 'D8 景點', note: 'D8 傍晚海岸散步看景' }
+        ]
+      },
+      s7: {
+        dayRange: 'D9（跨夜移動）',
+        type: '夜行臥鋪火車渡輪',
+        country: '義大利（跨海峽）',
+        isTrain: true,
+        mapQuery: 'Napoli Centrale, Naples, Italy',
+        approxLat: 39.20, approxLng: 15.10,
+        approxZoom: 7,
+        noElevatorFlag: false,
+        intro: '超具特色的移動體驗！省下一晚住宿並直接橫跨義大利靴尖與西西里島：凌晨整列火車會在 Villa San Giovanni 駛上火車渡輪橫渡墨西拿海峽，早晨醒來直抵陶爾米納山腳下。',
+        highlights: ['Vagone Letto 雙人包廂×3間', '含簡易早餐', '整列火車搭渡輪'],
+        alert: '⚠️ 尚未訂票（待辦 td7）：預計出發前 90–120 天開放搶訂，且 2027 正式時刻表公布後需再次確認！注意：住宿表目前金額填 0，交通預算表 t10 另列粗估 EUR 540（約 NT$ 19,094／每人 NT$ 3,182）。',
+        paymentNote: '尚未下訂｜交通表 t10 預估 EUR 540（6人合計 3 間雙人包廂）',
+        transfers: [
+          { label: 'D9 上車', text: '21:30 起進站候車，暫估 23:06 自 Napoli Centrale 發車。' },
+          { label: '凌晨奇景', text: 'Villa San Giovanni 站拆分車廂駛上火車渡輪橫渡墨西拿海峽至 Messina Centrale。' },
+          { label: 'D10 抵達', text: '暫估 06:47 抵達山腳 Taormina-Giardini 站，叫 2 台計程車上山至 Innpiero。' }
+        ],
+        pois: [
+          { name: '起點：拿坡里中央車站', query: 'Napoli Centrale, Italy', lat: 40.8529, lng: 14.2727, mode: 'TRANSIT', category: '起點車站', note: 'D9 暫估 23:06 發車' },
+          { name: '渡輪口：Villa San Giovanni', query: 'Villa San Giovanni, Italy', lat: 38.2165, lng: 15.6356, mode: 'TRANSIT', category: '火車上船點', note: '整列火車駛上渡輪過海峽' },
+          { name: '登島站：Messina Centrale', query: 'Messina Centrale, Italy', lat: 38.1869, lng: 15.5597, mode: 'TRANSIT', category: '西西里首站', note: '渡輪靠岸後重組編組續行' },
+          { name: '終點：Taormina-Giardini', query: 'Taormina-Giardini Station, Italy', lat: 37.8442, lng: 15.2768, mode: 'TRANSIT', category: '抵達車站', note: 'D10 暫估 06:47 抵達轉計程車' }
+        ]
+      },
+      s8: {
+        dayRange: 'D10',
+        type: '山城精品旅宿',
+        country: '義大利（西西里）',
+        mapQuery: 'Innpiero, Taormina, Italy',
+        approxLat: 37.8516, approxLng: 15.2853,
+        approxZoom: 14,
+        noElevatorFlag: false,
+        intro: '西西里東岸懸崖山城陶爾米納的過夜點，預計清晨 07:15 抵店寄放行李並吃西西里 Granita 配 Brioche 早餐。白天輕鬆步行逛古希臘露天劇場與四月九日廣場，下午搭纜車下美麗島。',
+        highlights: ['附陽台房×1＋豪華×2', '含早餐', '近古希臘劇場山城'],
+        alert: 'D10 約 06:47 抵達山腳下 Taormina-Giardini 車站，建議事前確認早班寄放行李安排；6 人攜帶大行李直接分搭 2 台計程車上山（t11 含纜車估 €110）。',
+        paymentNote: '含早餐｜確認編號 6280.977.054｜免費取消至 2027/06/13 前',
+        transfers: [
+          { label: 'D10 上山', text: '從 Taormina-Giardini 車站叫 2 台計程車直達飯店寄行李。' },
+          { label: 'D11 離開', text: '09:30 下山搭國鐵沿海岸前往卡塔尼亞（約 45 分鐘，t12 含寄行李估 €75）。' }
+        ],
+        pois: [
+          { name: 'Taormina-Giardini 車站', query: 'Taormina-Giardini Station, Italy', lat: 37.8442, lng: 15.2768, mode: 'DRIVING', category: '交通樞紐', note: 'D10 抵達＆D11 搭往卡塔尼亞' },
+          { name: '古希臘露天劇場', query: 'Teatro Antico di Taormina, Italy', lat: 37.8524, lng: 15.2923, mode: 'WALKING', category: 'D10 景點', note: '遠眺埃特納火山與海景' },
+          { name: '四月九日廣場', query: 'Piazza IX Aprile, Taormina, Italy', lat: 37.8518, lng: 15.2852, mode: 'WALKING', category: 'D10 景點', note: '翁貝托一世大道景觀露台' },
+          { name: '陶爾米納空中纜車', query: 'Funivia Taormina Mazzaro, Italy', lat: 37.8543, lng: 15.2950, mode: 'WALKING', category: '交通體驗', note: '下午搭纜車下海岸線' },
+          { name: '美麗島 (Isola Bella)', query: 'Isola Bella, Taormina, Italy', lat: 37.8504, lng: 15.3005, mode: 'DRIVING', category: 'D10 景點', note: '心形連島沙洲海岸散步' }
+        ]
+      },
+      s9: {
+        dayRange: 'D11',
+        type: '旅宿／首府市中心',
+        country: '義大利（西西里）',
+        mapQuery: 'White, Palermo, Italy',
+        approxLat: 38.1157, approxLng: 13.3615,
+        approxZoom: 13,
+        noElevatorFlag: true,
+        intro: 'D11 結束卡塔尼亞魚市場散策後，傍晚搭 SAIS 直達巴士提前進駐西西里首府巴勒莫，讓 D12 一早能從容走訪諾曼王宮、巴勒莫主教座堂、四首歌廣場與馬西莫劇院。',
+        highlights: ['3間不同房型(含特大床&陽台)', '含早餐', '無電梯注意'],
+        alert: '⚠️ 無電梯提醒：行程註記「無電梯」，大行李建議出發前先準備簡易搬運；另由於「White」為常見短字名稱，若下方 Google 地圖自動定位偏移，請在微調搜尋框貼上 Booking 訂單上的完整門牌街道。',
+        paymentNote: '含早餐｜確認編號 6651.509.514｜免費取消至 2027/06/19 前',
+        transfers: [
+          { label: 'D11 抵達', text: '18:00 卡塔尼亞搭 SAIS 直達巴士（約 2h40m，t13 估 €90），約 20:40 抵巴勒莫中央車站旁。' },
+          { label: 'D12 機場', text: '退房行李寄放飯店；16:45 領行李搭 Prestia e Comandè 機場巴士/快線赴 PMO（約 45–50m），搭 AZ1790 飛米蘭 LIN。' }
+        ],
+        pois: [
+          { name: '巴勒莫中央車站 (Palermo Centrale)', query: 'Palermo Centrale, Italy', lat: 38.1095, lng: 13.3669, mode: 'WALKING', category: '交通樞紐', note: 'SAIS 巴士抵達＆赴機場起點' },
+          { name: '諾曼王宮與帕拉提那禮拜堂', query: 'Palazzo dei Normanni, Palermo, Italy', lat: 38.1109, lng: 13.3536, mode: 'WALKING', category: 'D12 景點', note: '09:00 金色馬賽克壁畫（建議預約）' },
+          { name: '巴勒莫主教座堂', query: 'Cattedrale di Palermo, Italy', lat: 38.1144, lng: 13.3562, mode: 'WALKING', category: 'D12 景點', note: '融合諾曼與阿拉伯風格建築' },
+          { name: '四首歌廣場 (Quattro Canti)', query: 'Quattro Canti, Palermo, Italy', lat: 38.1157, lng: 13.3614, mode: 'WALKING', category: 'D12 景點', note: '巴洛克圓弧街角＆普雷托利亞噴泉' },
+          { name: 'Ballarò 傳統市場', query: 'Mercato di Ballaro, Palermo, Italy', lat: 38.1112, lng: 13.3616, mode: 'WALKING', category: 'D12 美食', note: '午餐與傳統市集巡禮' },
+          { name: '馬西莫劇院 (Teatro Massimo)', query: 'Teatro Massimo, Palermo, Italy', lat: 38.1203, lng: 13.3572, mode: 'WALKING', category: 'D12 景點', note: '《教父3》經典階梯取景地' },
+          { name: '巴勒莫機場 (PMO)', query: 'Falcone Borsellino Airport Palermo, Italy', lat: 38.1760, lng: 13.0910, mode: 'DRIVING', category: '航空樞紐', note: 'D12 晚班機 ITA AZ1790 (19:20)' }
+        ]
+      },
+      s10: {
+        dayRange: 'D12–D14（連住3晚）',
+        type: '整套 6 人公寓',
+        country: '義大利',
+        mapQuery: 'Easylife Milano Schiaparelli 2 Centrale, Milan, Italy',
+        approxLat: 45.4878, approxLng: 9.2054,
+        approxZoom: 13,
+        noElevatorFlag: false,
+        intro: '旅程最後 3 晚的米蘭大本營，6 位成人共用整套公寓並附廚房、洗衣機與露台，非常適合洗衣服與整理戰利品。鄰近米蘭中央車站，D14 搭區間火車往返科莫湖超方便。',
+        highlights: ['整套 6 人公寓', '附廚房／洗衣機／露台', '連住 3 晚免搬家'],
+        alert: '⚠️ 入住注意事項：不含早餐，且行程備註「需簽租賃協議」；出發前務必先完成線上簽署與確認 21:30 後的夜間自助入住或領鑰匙流程（AZ1790 預計 20:55 抵 LIN）。',
+        paymentNote: '無早餐｜3 晚合計 EUR 1,211.96（約每人 NT$ 7,142）｜免費取消至 2027/06/15 前',
+        transfers: [
+          { label: 'D12 晚間', text: 'ITA AZ1790（20:55 抵 LIN 市區機場），搭地鐵 M4 線或包車約 20 分鐘抵達公寓。' },
+          { label: 'D14 湖區', text: '自米蘭中央車站搭火車約 1 小時往瓦倫納（Varenna），再搭渡輪往貝拉焦（Bellagio）。' },
+          { label: 'D15 清晨', text: '06:00 出發赴米蘭 MXP T1 辦退稅與登機（09:20 SK684 起飛，建議 07:00 前到機場）。' }
+        ],
+        pois: [
+          { name: '米蘭中央車站 (Milano Centrale)', query: 'Milano Centrale, Milan, Italy', lat: 45.4859, lng: 9.2043, mode: 'WALKING', category: '交通樞紐', note: 'D14 科莫湖火車＆赴 MXP 快線起點' },
+          { name: '米蘭大教堂與艾曼紐二世迴廊', query: 'Duomo di Milano, Milan, Italy', lat: 45.4642, lng: 9.1900, mode: 'TRANSIT', category: 'D13 景點', note: 'D13 上午登頂參觀與購物長廊' },
+          { name: '恩寵聖母教堂《最後的晚餐》', query: 'Santa Maria delle Grazie, Milan, Italy', lat: 45.4659, lng: 9.1710, mode: 'TRANSIT', category: 'D13 景點', note: '務必提前上官網搶訂時段' },
+          { name: '斯福爾扎古堡', query: 'Castello Sforzesco, Milan, Italy', lat: 45.4705, lng: 9.1793, mode: 'TRANSIT', category: 'D13 景點', note: 'D13 下午市區散步景點' },
+          { name: '運河區 (Navigli)', query: 'Navigli, Milan, Italy', lat: 45.4519, lng: 9.1732, mode: 'TRANSIT', category: 'D13 美食', note: 'D13 傍晚開胃酒晚餐區' },
+          { name: '米蘭利納特機場 (LIN)', query: 'Milan Linate Airport, Italy', lat: 45.4451, lng: 9.2767, mode: 'DRIVING', category: '航空樞紐', note: 'D12 晚間抵達（距市區約20m）' },
+          { name: '米蘭馬爾彭薩機場 (MXP T1)', query: 'Milan Malpensa Airport Terminal 1, Italy', lat: 45.6301, lng: 8.7255, mode: 'DRIVING', category: '航空樞紐', note: 'D15 06:00 出發退稅搭機' }
+        ]
+      }
+    };
+
+    // State
+    let rates = { ...DEFAULT_RATES };
+    let hotels = [];
+    let filteredHotels = [];
+    let currentHotelId = 's1';
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let isOverview = false;
+    let selectedPoiIdx = 0;
+
+    // Map State
+    let customLocations = loadCustomLocations();
+    let gmapsLoaded = false;
+    let gmapsFailed = false;
+    let gmapObj = null;
+    let lfMapObj = null;
+    let currentMapType = 'roadmap'; // 'roadmap' | 'terrain' | 'hybrid'
+    let resolvedCache = {}; // hotelId -> { hotel: {lat,lng,address,name,rating,live}, pois: [{lat,lng,distText,durText,live}] }
+    let gMarkers = [];
+    let gLine = null;
+    let gInfo = null;
+    let lfLayers = [];
+
+    function loadCustomLocations() {
+      try {
+        return JSON.parse(localStorage.getItem(CUSTOM_LOC_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveCustomLocations() {
+      try { localStorage.setItem(CUSTOM_LOC_KEY, JSON.stringify(customLocations)); } catch {}
+    }
+
+    function loadFromMainStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.rates) {
+            rates = {
+              EUR: Number(parsed.rates.EUR) || DEFAULT_RATES.EUR,
+              JPY: Number(parsed.rates.JPY) || DEFAULT_RATES.JPY,
+              TWD: 1
+            };
+          }
+          if (Array.isArray(parsed?.hotels) && parsed.hotels.length) {
+            hotels = parsed.hotels.map(h => {
+              const def = DEFAULT_HOTELS.find(d => d.id === h.id) || {};
+              return { ...def, ...h };
+            });
+            updateSyncChip('已同步主行程資料');
+            return;
+          }
+        }
+      } catch {}
+      hotels = JSON.parse(JSON.stringify(DEFAULT_HOTELS));
+      updateSyncChip('');
+    }
+
+    function updateSyncChip(prefix) {
+      const chip = document.getElementById('syncStatusChip');
+      if (!chip) return;
+      const base = `1 EUR = ${rates.EUR} ｜ 1 JPY = ${rates.JPY} TWD`;
+      chip.textContent = prefix ? `${prefix}｜${base}` : base;
+    }
+
+    function toTWD(amount, currency) {
+      const v = Number(amount) || 0;
+      if (currency === 'EUR') return v * (rates.EUR || 35.36);
+      if (currency === 'JPY') return v * (rates.JPY || 0.205);
+      return v;
+    }
+
+    function fmtNum(n) {
+      return Math.round(Number(n) || 0).toLocaleString('zh-TW');
+    }
+
+    function fmtOrig(amount, currency) {
+      const v = Number(amount) || 0;
+      if (currency === 'EUR') return `€ ${v.toLocaleString('zh-TW', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+      if (currency === 'JPY') return `¥ ${fmtNum(v)}`;
+      return `NT$ ${fmtNum(v)}`;
+    }
+
+    function hasBreakfast(val) {
+      const s = String(val || '').trim();
+      return !(!s || s === '無早餐' || s === '無' || s === '不含' || s === '不含早餐');
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng/2)**2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatDistApprox(km) {
+      if (km < 1) return `直線約 ${Math.round(km * 1000)} m`;
+      return `直線約 ${km.toFixed(1)} km`;
+    }
+
+    function getGuide(h) {
+      return HOTEL_GUIDES[h.id] || {
+        dayRange: h.dates,
+        type: '住宿項目',
+        country: '',
+        mapQuery: `${h.name}, ${h.city}`,
+        approxLat: 41.8, approxLng: 13.5, approxZoom: 6,
+        noElevatorFlag: false,
+        intro: `${h.city} 住宿安排（${h.dates}，共 ${h.nights} 晚）。`,
+        highlights: [hasBreakfast(h.breakfast) ? '含早餐' : '無早餐'],
+        alert: '',
+        paymentNote: '',
+        transfers: [],
+        pois: []
+      };
+    }
+
+    function applyFilter() {
+      const q = searchQuery.trim().toLowerCase();
+      filteredHotels = hotels.filter(h => {
+        const g = getGuide(h);
+        if (currentFilter === 'confirmed' && h.status !== 'confirmed') return false;
+        if (currentFilter === 'pending' && h.status === 'confirmed') return false;
+        if (currentFilter === 'breakfast' && !hasBreakfast(h.breakfast)) return false;
+        if (currentFilter === 'noElevator' && !g.noElevatorFlag && !g.alert.includes('確認') && !g.alert.includes('晚到')) return false;
+        if (!q) return true;
+        const haystack = [
+          h.id, h.name, h.city, h.code, h.room, h.dates, h.freeCancel,
+          g.intro, g.alert, g.type, g.country,
+          ...(g.highlights || []),
+          ...(g.pois || []).map(p => p.name + ' ' + p.note)
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (filteredHotels.length && !filteredHotels.some(h => h.id === currentHotelId)) {
+        currentHotelId = filteredHotels[0].id;
+        selectedPoiIdx = 0;
+      }
+      render();
+    }
+
+    function handleSearch() {
+      const val = document.getElementById('searchInput').value;
+      searchQuery = val;
+      document.getElementById('searchClear').style.display = val ? 'block' : 'none';
+      applyFilter();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch();
+    }
+
+    function setFilter(mode, btn) {
+      currentFilter = mode;
+      document.querySelectorAll('.filter-pills .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      applyFilter();
+    }
+
+    function toggleOverview() {
+      isOverview = !isOverview;
+      document.getElementById('btnToggleView').textContent = isOverview ? '📄 回到單頁介紹' : '📑 目錄總覽';
+      render();
+    }
+
+    function openHotelPage(id) {
+      currentHotelId = id;
+      selectedPoiIdx = 0;
+      isOverview = false;
+      document.getElementById('btnToggleView').textContent = '📑 目錄總覽';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepHotel(delta) {
+      if (!filteredHotels.length) return;
+      const idx = filteredHotels.findIndex(h => h.id === currentHotelId);
+      const nextIdx = Math.max(0, Math.min(filteredHotels.length - 1, idx + delta));
+      if (nextIdx !== idx) openHotelPage(filteredHotels[nextIdx].id);
+    }
+
+    function render() {
+      document.getElementById('viewOverview').style.display = isOverview ? 'block' : 'none';
+      document.getElementById('viewDetail').style.display = isOverview ? 'none' : 'block';
+      if (isOverview) {
+        renderOverview();
+      } else {
+        renderDetailPage();
+      }
+    }
+
+    function renderOverview() {
+      const confirmedCount = hotels.filter(h => h.status === 'confirmed').length;
+      const pendingCount = hotels.length - confirmedCount;
+      const totalHotelTWD = hotels.reduce((s, h) => s + toTWD(h.amount, h.currency), 0);
+      const trainEstTWD = toTWD(540, 'EUR'); // 交通預算表 t10 估算
+      const totalNights = hotels.reduce((s, h) => s + (Number(h.nights) || 0), 0);
+
+      document.getElementById('kpiStrip').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">總晚數／頁面數</div>
+          <div class="kpi-val">${totalNights} 晚｜${hotels.length} 頁</div>
+          <div class="kpi-sub">含 13 晚飯店公寓 ＋ 1 晚夜行臥鋪</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">訂房狀態進度</div>
+          <div class="kpi-val">${confirmedCount} 已確認 / ${pendingCount} 待訂</div>
+          <div class="kpi-sub">待處理：s7 臥鋪火車 (t10 估算 €540)</div>
+        </div>
+        <div class="kpi-card accent">
+          <div class="kpi-label">住宿表總額 (未含 t10 臥鋪)</div>
+          <div class="kpi-val">NT$ ${fmtNum(totalHotelTWD)}</div>
+          <div class="kpi-sub">每人均攤約 NT$ ${fmtNum(totalHotelTWD / 6)}</div>
+        </div>
+        <div class="kpi-card accent">
+          <div class="kpi-label">若加計 t10 臥鋪估價 (€540)</div>
+          <div class="kpi-val">NT$ ${fmtNum(totalHotelTWD + trainEstTWD)}</div>
+          <div class="kpi-sub">每人均攤約 NT$ ${fmtNum((totalHotelTWD + trainEstTWD) / 6)}</div>
+        </div>
+      `;
+
+      const grid = document.getElementById('indexGrid');
+      if (!filteredHotels.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">找不到符合「${esc(searchQuery)}」的住宿資料，請調整搜尋關鍵字或篩選條件。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filteredHotels.map(h => {
+        const g = getGuide(h);
+        const pageNum = hotels.findIndex(x => x.id === h.id) + 1;
+        const twd = toTWD(h.amount, h.currency);
+        const isPending = h.status !== 'confirmed';
+        return `
+          <article class="index-card" onclick="openHotelPage('${h.id}')">
+            <div>
+              <div class="index-card-top">
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span class="badge badge-id">P.${pageNum}｜${esc(h.id)}</span>
+                  <span style="font-size:0.78rem; font-weight:700; color:var(--navy);">${esc(h.dates)} (${h.nights}晚)</span>
+                </div>
+                <span class="badge ${isPending ? 'badge-pending' : 'badge-confirmed'}">${esc(h.statusText)}</span>
+              </div>
+              <h3>${esc(h.name)}</h3>
+              <div class="index-card-info">
+                <div>📍 ${esc(h.city)}｜${esc(g.type)}</div>
+                <div>🛏️ ${esc(h.room)}</div>
+                <div>🔖 編號：${h.code ? `<span style="font-family:monospace;">${esc(h.code)}</span>` : '尚未填寫'} ${hasBreakfast(h.breakfast) ? '☕ 含早餐' : '— 無早餐'}</div>
+                ${h.freeCancel ? `<div>🗓️ 免費取消：${esc(h.freeCancel)}</div>` : ''}
+              </div>
+            </div>
+            <div class="index-card-footer">
+              <strong style="color:var(--terracotta);">${h.id === 's7' && Number(h.amount) === 0 ? 't10 估 €540' : `${fmtOrig(h.amount, h.currency)}（NT$ ${fmtNum(twd)}）`}</strong>
+              <span style="color:var(--navy); font-weight:700;">進入專頁 →</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDetailPage() {
+      const container = document.getElementById('detailContent');
+      const tabsEl = document.getElementById('pageTabs');
+
+      if (!filteredHotels.length) {
+        tabsEl.innerHTML = '';
+        document.getElementById('pageIndicator').textContent = '第 0 / 0 頁';
+        document.getElementById('btnPrev').disabled = true;
+        document.getElementById('btnNext').disabled = true;
+        container.innerHTML = `<div class="empty-state">找不到符合篩選條件的住宿，請清除搜尋文字或切回「全部」。</div>`;
+        return;
+      }
+
+      const idx = filteredHotels.findIndex(h => h.id === currentHotelId);
+      const h = filteredHotels[idx >= 0 ? idx : 0];
+      const g = getGuide(h);
+      const twd = toTWD(h.amount, h.currency);
+      const isPending = h.status !== 'confirmed';
+      const activeQuery = customLocations[h.id] || g.mapQuery;
+      const cache = resolvedCache[h.id];
+
+      document.getElementById('pageIndicator').textContent = `第 ${idx + 1} / ${filteredHotels.length} 頁（${h.id}）`;
+      document.getElementById('btnPrev').disabled = idx <= 0;
+      document.getElementById('btnNext').disabled = idx >= filteredHotels.length - 1;
+
+      tabsEl.innerHTML = filteredHotels.map((item, i) => {
+        const shortCity = item.city.split(' ')[0].replace(/\(.*\)/, '');
+        return `
+          <button class="page-tab ${item.id === h.id ? 'active' : ''} ${item.status !== 'confirmed' ? 'pending' : ''}" onclick="openHotelPage('${item.id}')">
+            <span>${i + 1}.</span>
+            <span>${esc(shortCity)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const gmapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeQuery)}`;
+      const addrDisplay = (cache && cache.hotel && cache.hotel.address)
+        ? `📍 ${esc(cache.hotel.address)}${cache.hotel.rating ? ` ★ ${cache.hotel.rating}` : ''}`
+        : `📍 定位查詢關鍵字：${esc(activeQuery)}（載入 Google Maps 後將顯示即時地址）`;
+
+      const amountHtml = (h.id === 's7' && Number(h.amount) === 0)
+        ? `<span class="price-highlight">EUR 0（住宿表未填）</span><div style="font-size:0.77rem;color:var(--text-muted);">交通表 t10 另估 €540（約 NT$ ${fmtNum(toTWD(540,'EUR'))}／每人 NT$ ${fmtNum(toTWD(540,'EUR')/6)}）</div>`
+        : `<span class="price-highlight">${fmtOrig(h.amount, h.currency)} ≈ NT$ ${fmtNum(twd)}</span><div style="font-size:0.77rem;color:var(--text-muted);">每人均攤約 NT$ ${fmtNum(twd / 6)}（÷ 6 人）</div>`;
+
+      const poiListHtml = (g.pois || []).map((p, pIdx) => {
+        const pInfo = cache?.pois?.[pIdx];
+        const baseLat = cache?.hotel?.lat ?? g.approxLat;
+        const baseLng = cache?.hotel?.lng ?? g.approxLng;
+        const pLat = pInfo?.lat ?? p.lat;
+        const pLng = pInfo?.lng ?? p.lng;
+        const approxDist = haversineKm(baseLat, baseLng, pLat, pLng);
+
+        let distLine = `${formatDistApprox(approxDist)}（區域參考座標估算）`;
+        if (pInfo?.distText) {
+          const modeLabel = p.mode === 'WALKING' ? '步行' : (p.mode === 'TRANSIT' ? '大眾運輸/車程參考' : '開車');
+          distLine = `✅ ${modeLabel} ${pInfo.distText}${pInfo.durText ? `・約 ${pInfo.durText}` : ''}`;
+        }
+
+        const dirMode = p.mode === 'WALKING' ? 'walking' : (p.mode === 'TRANSIT' ? 'transit' : 'driving');
+        const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(activeQuery)}&destination=${encodeURIComponent(p.query)}&travelmode=${dirMode}`;
+
+        return `
+          <div class="poi-item ${pIdx === selectedPoiIdx ? 'selected' : ''}" onclick="selectPoi(${pIdx})">
+            <div class="poi-num">${pIdx + 1}</div>
+            <div>
+              <div class="poi-name">${esc(p.name)} <span style="font-weight:600; font-size:0.72rem; color:var(--text-muted);">· ${esc(p.category)}</span></div>
+              <div class="poi-meta">${esc(p.note)}</div>
+              <div class="poi-dist">${esc(distLine)}</div>
+            </div>
+            <div class="poi-actions" style="display:flex; gap:5px;">
+              <a class="btn btn-secondary btn-sm" href="${dirUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 導航</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="hotel-page-sheet">
+          <!-- 左欄：訂房與介紹 -->
+          <div>
+            <div class="hotel-hero ${g.isTrain ? 'is-train' : ''}">
+              <div class="hero-badges">
+                <span class="badge badge-id">${esc(h.id)}</span>
+                <span class="badge badge-day">${esc(g.dayRange)} ｜ ${esc(h.dates)}（${h.nights} 晚）</span>
+                <span class="badge ${isPending ? 'badge-pending' : 'badge-confirmed'}">${esc(h.statusText)}</span>
+              </div>
+              <h2>${esc(h.name)}</h2>
+              <div class="hero-sub">
+                <span>🏙️ ${esc(h.city)}${g.country ? ` · ${esc(g.country)}` : ''}</span>
+                <span>🏷️ ${esc(g.type)}</span>
+              </div>
+              <div class="hero-address">
+                <span id="liveAddressText">${addrDisplay}</span>
+                <a class="btn btn-outline-light btn-sm" href="${gmapsSearchUrl}" target="_blank" rel="noopener">🌐 Google Maps 開啟 ↗</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-subtitle">
+                <span>🧾 訂房相關資訊</span>
+                <button class="btn btn-secondary btn-sm no-print" onclick="copyBookingSummary('${h.id}')">📲 複製此頁摘要</button>
+              </div>
+
+              ${g.alert ? `<div class="alert-box">${esc(g.alert)}</div>` : ''}
+
+              <div class="booking-grid">
+                <div class="info-cell">
+                  <div class="info-label">訂購 / 確認編號</div>
+                  <div class="info-val mono" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <span>${h.code ? esc(h.code) : '尚未填寫'}</span>
+                    ${h.code ? `<button class="btn btn-secondary btn-sm no-print" style="padding:2px 7px;" onclick="copyText('${esc(h.code)}', '已複製確認編號')">複製</button>` : ''}
+                  </div>
+                </div>
+                <div class="info-cell">
+                  <div class="info-label">早餐供應</div>
+                  <div class="info-val">${hasBreakfast(h.breakfast) ? '☕ 含早餐（V）' : '— 不含早餐'}</div>
+                </div>
+                <div class="info-cell span-2">
+                  <div class="info-label">房型配置（6 人團）</div>
+                  <div class="info-val">${esc(h.room)}</div>
+                </div>
+                <div class="info-cell span-2">
+                  <div class="info-label">費用與每人均攤（依目前匯率試算）</div>
+                  <div class="info-val">${amountHtml}</div>
+                </div>
+                <div class="info-cell">
+                  <div class="info-label">免費取消期限</div>
+                  <div class="info-val">${h.freeCancel ? esc(h.freeCancel) : '未填寫 / 依購票條款'}</div>
+                </div>
+                <div class="info-cell">
+                  <div class="info-label">付款與入住備註</div>
+                  <div class="info-val" style="font-size:0.84rem; font-weight:600;">${esc(g.paymentNote || '依原訂單條款')}</div>
+                </div>
+              </div>
+
+              <div class="section-subtitle"><span>📖 住宿定位與特色說明</span></div>
+              <p class="intro-text">${esc(g.intro)}</p>
+              <div class="tag-row">
+                ${(g.highlights || []).map(tag => `<span class="tag-chip ${/無電梯|注意|晚到/.test(tag) ? 'warn' : ''}">${esc(tag)}</span>`).join('')}
+              </div>
+
+              <div class="section-subtitle"><span>🚐 前後交通接駁與行李動線</span></div>
+              <ul class="transfer-list">
+                ${(g.transfers || []).map(tr => `<li><strong>${esc(tr.label)}：</strong>${esc(tr.text)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- 右欄：Google Maps + 相對景點距離 -->
+          <div class="card">
+            <div class="section-subtitle">
+              <span>🗺️ 地理位置與周邊景點距離</span>
+              <span class="map-status-note ${cache?.hotel?.live ? 'live' : ''}" id="mapStatusNote">
+                ${cache?.hotel?.live ? '✅ Google Maps 即時定位與路線距離' : (gmapsLoaded ? '定位查詢中...' : '使用 OpenStreetMap 區域參考座標')}
+              </span>
+            </div>
+
+            <div class="map-toolbar no-print">
+              <div class="map-mode-btns">
+                <button class="btn btn-secondary btn-sm ${currentMapType==='roadmap'?'active':''}" onclick="switchMapType('roadmap')">🌍 地圖</button>
+                <button class="btn btn-secondary btn-sm ${currentMapType==='terrain'?'active':''}" onclick="switchMapType('terrain')">⛰️ 地形圖</button>
+                <button class="btn btn-secondary btn-sm ${currentMapType==='hybrid'?'active':''}" onclick="switchMapType('hybrid')">🛰️ 衛星圖</button>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="focusHotelPin()">🎯 聚焦住宿</button>
+            </div>
+
+            <div id="hotelMapCanvas"></div>
+
+            ${g.isTrain ? '' : `
+              <div class="repin-row no-print">
+                <input type="text" id="repinInput" value="${esc(activeQuery)}" placeholder="若定位有誤，可貼上精準地址或英文飯店名..." />
+                <button class="btn btn-secondary btn-sm" onclick="repinHotel('${h.id}')">重新定位</button>
+                ${customLocations[h.id] ? `<button class="btn btn-secondary btn-sm" onclick="resetHotelPin('${h.id}')">還原</button>` : ''}
+              </div>
+            `}
+
+            <div class="section-subtitle" style="margin-top:4px;">
+              <span>📍 相對景點與車站距離（點擊可在地圖連線高亮）</span>
+              <span style="font-size:0.74rem; color:var(--text-muted); font-weight:600;">${(g.pois || []).length} 個關聯點</span>
+            </div>
+            <div class="poi-list" id="poiListContainer">${poiListHtml}</div>
+          </div>
+        </div>
+      `;
+
+      // 初始化或重繪地圖
+      setTimeout(() => renderMapForHotel(h, g), 30);
+    }
+
+    function repinHotel(hotelId) {
+      const val = document.getElementById('repinInput')?.value.trim();
+      if (!val) return;
+      customLocations[hotelId] = val;
+      saveCustomLocations();
+      delete resolvedCache[hotelId];
+      showToast('已更新定位關鍵字並重新查詢地圖');
+      renderDetailPage();
+    }
+
+    function resetHotelPin(hotelId) {
+      delete customLocations[hotelId];
+      saveCustomLocations();
+      delete resolvedCache[hotelId];
+      showToast('已還原預設查詢關鍵字');
+      renderDetailPage();
+    }
+
+    function selectPoi(pIdx) {
+      selectedPoiIdx = pIdx;
+      const h = hotels.find(x => x.id === currentHotelId);
+      if (!h) return;
+      const g = getGuide(h);
+      document.querySelectorAll('.poi-item').forEach((el, idx) => el.classList.toggle('selected', idx === pIdx));
+      drawMapFocusOnPoi(h, g, pIdx);
+    }
+
+    function switchMapType(type) {
+      currentMapType = type;
+      const h = hotels.find(x => x.id === currentHotelId);
+      if (!h) return;
+      const g = getGuide(h);
+      document.querySelectorAll('.map-mode-btns .btn').forEach(b => b.classList.remove('active'));
+      const mapOrder = { roadmap: 0, terrain: 1, hybrid: 2 };
+      const btns = document.querySelectorAll('.map-mode-btns .btn');
+      if (btns[mapOrder[type]]) btns[mapOrder[type]].classList.add('active');
+      if (gmapObj && gmapsLoaded && !gmapsFailed) {
+        gmapObj.setMapTypeId(type);
+      } else {
+        renderLeafletMap(h, g);
+      }
+    }
+
+    function focusHotelPin() {
+      const h = hotels.find(x => x.id === currentHotelId);
+      if (!h) return;
+      const g = getGuide(h);
+      const cache = resolvedCache[h.id];
+      const lat = cache?.hotel?.lat ?? g.approxLat;
+      const lng = cache?.hotel?.lng ?? g.approxLng;
+      if (gmapObj && gmapsLoaded && !gmapsFailed) {
+        gmapObj.panTo({ lat, lng });
+        gmapObj.setZoom(g.approxZoom || 14);
+      } else if (lfMapObj) {
+        lfMapObj.flyTo([lat, lng], g.approxZoom || 14, { duration: 0.6 });
+      }
+    }
+
+    // ============ Google Maps + Leaflet 雙引擎 ============
+    function onGoogleMapsReady() {
+      if (window.google && window.google.maps) {
+        gmapsLoaded = true;
+        const h = hotels.find(x => x.id === currentHotelId);
+        if (h && !isOverview) renderMapForHotel(h, getGuide(h));
+      }
+    }
+    window.onGoogleMapsReady = onGoogleMapsReady;
+
+    window.gm_authFailure = function () {
+      gmapsFailed = true;
+      gmapsLoaded = false;
+      const h = hotels.find(x => x.id === currentHotelId);
+      if (h && !isOverview) renderLeafletMap(h, getGuide(h));
+    };
+
+    function loadGoogleMapsScript() {
+      const s = document.createElement('script');
+      s.src = `https://maps.googleapis.com/maps/api/js?key=${GMAPS_KEY}&language=zh-TW&libraries=places&callback=onGoogleMapsReady`;
+      s.async = true;
+      s.defer = true;
+      s.onerror = () => {
+        gmapsFailed = true;
+        const h = hotels.find(x => x.id === currentHotelId);
+        if (h && !isOverview) renderLeafletMap(h, getGuide(h));
+      };
+      document.head.appendChild(s);
+    }
+
+    function renderMapForHotel(h, g) {
+      const el = document.getElementById('hotelMapCanvas');
+      if (!el) return;
+      if (gmapsLoaded && !gmapsFailed && window.google && window.google.maps) {
+        renderGoogleMap(h, g);
+      } else {
+        renderLeafletMap(h, g);
+      }
+    }
+
+    function renderGoogleMap(h, g) {
+      const el = document.getElementById('hotelMapCanvas');
+      if (!el) return;
+
+      // Clean old Leaflet instance if switching engine
+      if (lfMapObj) { try { lfMapObj.remove(); } catch {} lfMapObj = null; }
+
+      const cache = resolvedCache[h.id];
+      const center = cache?.hotel
+        ? { lat: cache.hotel.lat, lng: cache.hotel.lng }
+        : { lat: g.approxLat, lng: g.approxLng };
+
+      gmapObj = new google.maps.Map(el, {
+        center,
+        zoom: g.approxZoom || 13,
+        mapTypeId: currentMapType,
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: true
+      });
+      gInfo = new google.maps.InfoWindow();
+
+      drawGoogleMarkersAndLines(h, g);
+
+      // If not live-resolved yet, query PlacesService + DistanceMatrixService
+      if (!cache && !g.isTrain && google.maps.places) {
+        const activeQuery = customLocations[h.id] || g.mapQuery;
+        const ps = new google.maps.places.PlacesService(gmapObj);
+        ps.findPlaceFromQuery({
+          query: activeQuery,
+          fields: ['name', 'geometry', 'formatted_address', 'rating']
+        }, (results, status) => {
+          if (status === google.maps.places.PlacesServiceStatus.OK && results && results[0]?.geometry?.location) {
+            const loc = results[0].geometry.location;
+            const resolvedHotel = {
+              lat: loc.lat(),
+              lng: loc.lng(),
+              address: results[0].formatted_address || '',
+              name: results[0].name || h.name,
+              rating: results[0].rating || null,
+              live: true
+            };
+            resolvedCache[h.id] = { hotel: resolvedHotel, pois: (g.pois || []).map(p => ({ lat: p.lat, lng: p.lng, live: false })) };
+            if (currentHotelId === h.id && !isOverview) {
+              updateHotelLiveAddressDOM(resolvedHotel);
+              drawGoogleMarkersAndLines(h, g);
+              queryDistancesForHotel(h, g, resolvedHotel);
+            }
+          } else {
+            // Fallback to Geocoder
+            const geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ address: activeQuery }, (gRes, gStatus) => {
+              if (gStatus === 'OK' && gRes && gRes[0]?.geometry?.location) {
+                const loc = gRes[0].geometry.location;
+                const resolvedHotel = {
+                  lat: loc.lat(),
+                  lng: loc.lng(),
+                  address: gRes[0].formatted_address || '',
+                  name: h.name,
+                  rating: null,
+                  live: true
+                };
+                resolvedCache[h.id] = { hotel: resolvedHotel, pois: (g.pois || []).map(p => ({ lat: p.lat, lng: p.lng, live: false })) };
+                if (currentHotelId === h.id && !isOverview) {
+                  updateHotelLiveAddressDOM(resolvedHotel);
+                  drawGoogleMarkersAndLines(h, g);
+                  queryDistancesForHotel(h, g, resolvedHotel);
+                }
+              } else {
+                const note = document.getElementById('mapStatusNote');
+                if (note) note.textContent = '顯示區域參考座標（可手動微調地址重查）';
+              }
+            });
+          }
+        });
+      } else if (g.isTrain) {
+        const note = document.getElementById('mapStatusNote');
+        if (note) { note.textContent = '🚆 臥鋪火車渡輪路線示意'; note.classList.add('live'); }
+      }
+    }
+
+    function queryDistancesForHotel(h, g, resolvedHotel) {
+      if (!window.google || !google.maps.DistanceMatrixService || !g.pois?.length) return;
+      const origin = new google.maps.LatLng(resolvedHotel.lat, resolvedHotel.lng);
+      const dm = new google.maps.DistanceMatrixService();
+
+      // 分批以步行 vs 開車查詢
+      ['WALKING', 'DRIVING'].forEach(modeKey => {
+        const idxs = g.pois
+          .map((p, idx) => ({ p, idx }))
+          .filter(x => (modeKey === 'WALKING' ? x.p.mode === 'WALKING' : x.p.mode !== 'WALKING'));
+        if (!idxs.length) return;
+        const dests = idxs.map(x => new google.maps.LatLng(x.p.lat, x.p.lng));
+        dm.getDistanceMatrix({
+          origins: [origin],
+          destinations: dests,
+          travelMode: google.maps.TravelMode[modeKey]
+        }, (resp, status) => {
+          if (status !== 'OK' || !resp?.rows?.[0]?.elements) return;
+          idxs.forEach((x, k) => {
+            const el = resp.rows[0].elements[k];
+            if (el?.status === 'OK' && resolvedCache[h.id]?.pois?.[x.idx]) {
+              resolvedCache[h.id].pois[x.idx].distText = el.distance?.text || '';
+              resolvedCache[h.id].pois[x.idx].durText = el.duration?.text || '';
+              resolvedCache[h.id].pois[x.idx].live = true;
+            }
+          });
+          if (currentHotelId === h.id && !isOverview) {
+            refreshPoiDistDOM(h, g);
+          }
+        });
+      });
+    }
+
+    function updateHotelLiveAddressDOM(resolvedHotel) {
+      const addrEl = document.getElementById('liveAddressText');
+      if (addrEl && resolvedHotel.address) {
+        addrEl.textContent = `📍 ${resolvedHotel.address}${resolvedHotel.rating ? ` ★ ${resolvedHotel.rating}` : ''}`;
+      }
+      const noteEl = document.getElementById('mapStatusNote');
+      if (noteEl) {
+        noteEl.textContent = '✅ Google Maps 即時定位與路線距離';
+        noteEl.classList.add('live');
+      }
+    }
+
+    function refreshPoiDistDOM(h, g) {
+      const cache = resolvedCache[h.id];
+      const items = document.querySelectorAll('#poiListContainer .poi-item');
+      items.forEach((el, pIdx) => {
+        const pInfo = cache?.pois?.[pIdx];
+        const distEl = el.querySelector('.poi-dist');
+        if (distEl && pInfo?.distText) {
+          const modeLabel = g.pois[pIdx].mode === 'WALKING' ? '步行' : (g.pois[pIdx].mode === 'TRANSIT' ? '車程參考' : '開車');
+          distEl.textContent = `✅ ${modeLabel} ${pInfo.distText}${pInfo.durText ? `・約 ${pInfo.durText}` : ''}`;
+        }
+      });
+    }
+
+    function drawGoogleMarkersAndLines(h, g) {
+      gMarkers.forEach(m => m.setMap(null));
+      gMarkers = [];
+      if (gLine) { gLine.setMap(null); gLine = null; }
+
+      const cache = resolvedCache[h.id];
+      const bounds = new google.maps.LatLngBounds();
+
+      if (g.isTrain) {
+        const path = (g.pois || []).map(p => ({ lat: p.lat, lng: p.lng }));
+        gLine = new google.maps.Polyline({
+          path,
+          geodesic: true,
+          strokeColor: '#7C3AED',
+          strokeOpacity: 0.9,
+          strokeWeight: 4,
+          map: gmapObj
+        });
+        (g.pois || []).forEach((p, idx) => {
+          const pos = { lat: p.lat, lng: p.lng };
+          bounds.extend(pos);
+          const mk = new google.maps.Marker({
+            position: pos,
+            map: gmapObj,
+            title: p.name,
+            label: { text: String(idx + 1), color: '#FFF', fontWeight: 'bold', fontSize: '12px' },
+            icon: {
+              path: google.maps.SymbolPath.CIRCLE,
+              scale: 12,
+              fillColor: idx === selectedPoiIdx ? '#C85A32' : '#6D28D9',
+              fillOpacity: 1,
+              strokeColor: '#FFF',
+              strokeWeight: 2.5
+            }
+          });
+          mk.addListener('click', () => {
+            selectPoi(idx);
+            gInfo.setContent(`<div style="font-size:13px;"><strong>${esc(p.name)}</strong><div style="color:#555;margin-top:3px;">${esc(p.note)}</div></div>`);
+            gInfo.open(gmapObj, mk);
+          });
+          gMarkers.push(mk);
+        });
+        if (!bounds.isEmpty()) gmapObj.fitBounds(bounds, 40);
+        return;
+      }
+
+      const hPos = { lat: cache?.hotel?.lat ?? g.approxLat, lng: cache?.hotel?.lng ?? g.approxLng };
+      bounds.extend(hPos);
+
+      const hotelMk = new google.maps.Marker({
+        position: hPos,
+        map: gmapObj,
+        title: h.name,
+        zIndex: 999,
+        label: { text: '宿', color: '#FFF', fontWeight: 'bold', fontSize: '12px' },
+        icon: {
+          path: google.maps.SymbolPath.CIRCLE,
+          scale: 15,
+          fillColor: '#EA4335',
+          fillOpacity: 1,
+          strokeColor: '#FFF',
+          strokeWeight: 3
+        }
+      });
+      hotelMk.addListener('click', () => {
+        gInfo.setContent(`<div style="font-size:13px;"><strong>🏨 ${esc(h.name)}</strong><div style="color:#555;margin-top:3px;">${esc(cache?.hotel?.address || h.city)}</div></div>`);
+        gInfo.open(gmapObj, hotelMk);
+      });
+      gMarkers.push(hotelMk);
+
+      (g.pois || []).forEach((p, idx) => {
+        const pPos = { lat: cache?.pois?.[idx]?.lat ?? p.lat, lng: cache?.pois?.[idx]?.lng ?? p.lng };
+        bounds.extend(pPos);
+        const mk = new google.maps.Marker({
+          position: pPos,
+          map: gmapObj,
+          title: p.name,
+          label: { text: String(idx + 1), color: '#FFF', fontWeight: 'bold', fontSize: '11px' },
+          icon: {
+            path: google.maps.SymbolPath.CIRCLE,
+            scale: idx === selectedPoiIdx ? 13 : 11,
+            fillColor: idx === selectedPoiIdx ? '#C85A32' : '#1B365D',
+            fillOpacity: 1,
+            strokeColor: '#FFF',
+            strokeWeight: 2
+          }
+        });
+        mk.addListener('click', () => {
+          selectPoi(idx);
+          const dTxt = cache?.pois?.[idx]?.distText
+            ? `${cache.pois[idx].distText}（約 ${cache.pois[idx].durText}）`
+            : formatDistApprox(haversineKm(hPos.lat, hPos.lng, pPos.lat, pPos.lng));
+          gInfo.setContent(`<div style="font-size:13px;"><strong>${idx+1}. ${esc(p.name)}</strong><div style="color:#555;margin-top:2px;">${esc(p.note)}</div><div style="color:#4A6B53;font-weight:700;margin-top:3px;">距離：${esc(dTxt)}</div></div>`);
+          gInfo.open(gmapObj, mk);
+        });
+        gMarkers.push(mk);
+      });
+
+      const selPoi = g.pois?.[selectedPoiIdx];
+      if (selPoi) {
+        const pPos = { lat: cache?.pois?.[selectedPoiIdx]?.lat ?? selPoi.lat, lng: cache?.pois?.[selectedPoiIdx]?.lng ?? selPoi.lng };
+        gLine = new google.maps.Polyline({
+          path: [hPos, pPos],
+          strokeColor: '#C85A32',
+          strokeOpacity: 0,
+          icons: [{ icon: { path: 'M 0,-1 0,1', strokeOpacity: 0.9, scale: 3 }, offset: '0', repeat: '12px' }],
+          strokeWeight: 3,
+          map: gmapObj
+        });
+      }
+
+      if (!bounds.isEmpty()) gmapObj.fitBounds(bounds, 44);
+    }
+
+    function drawMapFocusOnPoi(h, g, pIdx) {
+      if (gmapObj && gmapsLoaded && !gmapsFailed) {
+        drawGoogleMarkersAndLines(h, g);
+      } else {
+        renderLeafletMap(h, g);
+      }
+    }
+
+    function renderLeafletMap(h, g) {
+      const el = document.getElementById('hotelMapCanvas');
+      if (!el || typeof L === 'undefined') return;
+      if (lfMapObj) { try { lfMapObj.remove(); } catch {} lfMapObj = null; }
+
+      const cache = resolvedCache[h.id];
+      const hLat = cache?.hotel?.lat ?? g.approxLat;
+      const hLng = cache?.hotel?.lng ?? g.approxLng;
+
+      lfMapObj = L.map(el, { center: [hLat, hLng], zoom: g.approxZoom || 13 });
+      const tileUrl = currentMapType === 'terrain'
+        ? 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png'
+        : currentMapType === 'hybrid'
+          ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+          : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+      L.tileLayer(tileUrl, { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(lfMapObj);
+
+      const bounds = [];
+
+      if (g.isTrain) {
+        const pts = (g.pois || []).map(p => [p.lat, p.lng]);
+        pts.forEach(pt => bounds.push(pt));
+        L.polyline(pts, { color: '#7C3AED', weight: 4, dashArray: '8,6' }).addTo(lfMapObj);
+        (g.pois || []).forEach((p, idx) => {
+          const icon = L.divIcon({ className: '', html: `<div class="lf-pin poi ${idx===selectedPoiIdx?'selected':''}">${idx+1}</div>`, iconSize: [28,28], iconAnchor: [14,14] });
+          L.marker([p.lat, p.lng], { icon }).addTo(lfMapObj).bindPopup(`<strong>${esc(p.name)}</strong><br>${esc(p.note)}`);
+        });
+      } else {
+        bounds.push([hLat, hLng]);
+        const hIcon = L.divIcon({ className: '', html: `<div class="lf-pin hotel">宿</div>`, iconSize: [32,32], iconAnchor: [16,16] });
+        L.marker([hLat, hLng], { icon: hIcon, zIndexOffset: 900 }).addTo(lfMapObj).bindPopup(`<strong>🏨 ${esc(h.name)}</strong><br>區域參考座標`);
+
+        (g.pois || []).forEach((p, idx) => {
+          bounds.push([p.lat, p.lng]);
+          const icon = L.divIcon({ className: '', html: `<div class="lf-pin poi ${idx===selectedPoiIdx?'selected':''}">${idx+1}</div>`, iconSize: [28,28], iconAnchor: [14,14] });
+          const approx = formatDistApprox(haversineKm(hLat, hLng, p.lat, p.lng));
+          const mk = L.marker([p.lat, p.lng], { icon }).addTo(lfMapObj).bindPopup(`<strong>${idx+1}. ${esc(p.name)}</strong><br>${esc(p.note)}<br><span style="color:#4A6B53;font-weight:700;">${esc(approx)}</span>`);
+          mk.on('click', () => { selectedPoiIdx = idx; document.querySelectorAll('.poi-item').forEach((node, i) => node.classList.toggle('selected', i === idx)); });
+        });
+
+        const selPoi = g.pois?.[selectedPoiIdx];
+        if (selPoi) {
+          L.polyline([[hLat, hLng], [selPoi.lat, selPoi.lng]], { color: '#C85A32', weight: 3, dashArray: '6,6' }).addTo(lfMapObj);
+        }
+      }
+
+      if (bounds.length > 1) {
+        lfMapObj.fitBounds(bounds, { padding: [36, 36] });
+      }
+      const note = document.getElementById('mapStatusNote');
+      if (note && !note.classList.contains('live')) {
+        note.textContent = g.isTrain ? '🚆 臥鋪火車渡輪路線示意（OpenStreetMap）' : 'OpenStreetMap 區域參考座標（點連結開 Google Maps）';
+      }
+    }
+
+    // ============ 複製、匯入、列印與全螢幕 ============
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg || '已複製'); } catch { showToast('複製失敗，請手動選取'); }
+      document.body.removeChild(ta);
+    }
+
+    function copyBookingSummary(id) {
+      const h = hotels.find(x => x.id === id);
+      if (!h) return;
+      const g = getGuide(h);
+      const q = customLocations[h.id] || g.mapQuery;
+      const twd = toTWD(h.amount, h.currency);
+      const lines = [
+        `🏨 【${h.id}】${h.name}（${h.city}）`,
+        `日期：${g.dayRange}｜${h.dates}（${h.nights}晚）`,
+        `狀態：${h.statusText}`,
+        `房型：${h.room}`,
+        `確認編號：${h.code || '未填寫'}`,
+        `早餐：${hasBreakfast(h.breakfast) ? '含早餐' : '不含早餐'}`,
+        `免費取消：${h.freeCancel || '依訂單條款'}`,
+        `費用：${h.id === 's7' && Number(h.amount) === 0 ? '交通表 t10 估算 EUR 540' : `${fmtOrig(h.amount, h.currency)}（約 NT$ ${fmtNum(twd)}，每人 NT$ ${fmtNum(twd/6)}）`}`,
+        g.alert ? `提醒：${g.alert}` : '',
+        `Google Maps：https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
+      ].filter(Boolean);
+      copyText(lines.join('\n'), `已複製 ${h.name} 訂房摘要`);
+    }
+
+    function triggerImport() {
+      document.getElementById('jsonFileInput').click();
+    }
+
+    function handleImportJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const src = parsed.CloudSyncData?.data || parsed;
+          if (Array.isArray(src.hotels)) {
+            if (src.rates) {
+              rates = { EUR: Number(src.rates.EUR) || 35.36, JPY: Number(src.rates.JPY) || 0.205, TWD: 1 };
+            }
+            hotels = src.hotels.map(h => {
+              const def = DEFAULT_HOTELS.find(d => d.id === h.id) || {};
+              return { ...def, ...h };
+            });
+            updateSyncChip('已匯入 JSON');
+            resolvedCache = {};
+            applyFilter();
+            showToast('📥 已成功匯入最新住宿與匯率資料');
+          } else {
+            showToast('❌ JSON 內找不到 hotels 資料陣列');
+          }
+        } catch {
+          showToast('❌ JSON 檔案解析失敗');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function printSinglePage() {
+      isOverview = false;
+      document.body.classList.remove('print-all');
+      render();
+      setTimeout(() => window.print(), 200);
+    }
+
+    function printAllPages() {
+      const box = document.getElementById('printAllContainer');
+      box.innerHTML = hotels.map((h, i) => {
+        const g = getGuide(h);
+        const twd = toTWD(h.amount, h.currency);
+        const q = customLocations[h.id] || g.mapQuery;
+        const addr = resolvedCache[h.id]?.hotel?.address || `Google Maps 查詢：${q}`;
+        const poiRows = (g.pois || []).map((p, idx) => {
+          const pInfo = resolvedCache[h.id]?.pois?.[idx];
+          const baseLat = resolvedCache[h.id]?.hotel?.lat ?? g.approxLat;
+          const baseLng = resolvedCache[h.id]?.hotel?.lng ?? g.approxLng;
+          const dTxt = pInfo?.distText
+            ? `${pInfo.distText}${pInfo.durText ? `（約 ${pInfo.durText}）` : ''}`
+            : formatDistApprox(haversineKm(baseLat, baseLng, p.lat, p.lng));
+          return `<tr><td>${idx+1}</td><td><strong>${esc(p.name)}</strong></td><td>${esc(p.category)}</td><td>${esc(dTxt)}</td><td>${esc(p.note)}</td></tr>`;
+        }).join('');
+        return `
+          <div class="print-sheet">
+            <div class="print-sheet-header">
+              <div style="font-size:9pt; opacity:0.9;">第 ${i+1} / ${hotels.length} 頁｜${esc(h.id)}｜${esc(g.dayRange)}（${esc(h.dates)}，${h.nights} 晚）｜${esc(h.statusText)}</div>
+              <div style="font-size:16pt; font-weight:800; margin-top:3px;">${esc(h.name)}</div>
+              <div style="font-size:9.5pt; margin-top:3px;">${esc(h.city)}｜${esc(addr)}</div>
+            </div>
+            <table class="print-table">
+              <tr><th style="width:18%;">確認編號</th><td style="width:32%; font-family:monospace;">${esc(h.code || '尚未填寫')}</td><th style="width:18%;">早餐</th><td style="width:32%;">${hasBreakfast(h.breakfast) ? '含早餐 (V)' : '不含早餐'}</td></tr>
+              <tr><th>房型配置</th><td colspan="3">${esc(h.room)}</td></tr>
+              <tr><th>6人費用／均攤</th><td>${h.id === 's7' && Number(h.amount) === 0 ? '交通表 t10 估 €540（約 NT$ ' + fmtNum(toTWD(540,'EUR')) + '）' : fmtOrig(h.amount, h.currency) + ' ≈ NT$ ' + fmtNum(twd) + '（每人 NT$ ' + fmtNum(twd/6) + '）'}</td><th>免費取消期限</th><td>${esc(h.freeCancel || '依訂單條款')}</td></tr>
+            </table>
+            ${g.alert ? `<div class="alert-box" style="margin:8px 0;">${esc(g.alert)}</div>` : ''}
+            <p style="font-size:9.5pt; margin:8px 0;"><strong>住宿說明：</strong>${esc(g.intro)}</p>
+            <div style="font-size:9.2pt; margin:6px 0;"><strong>前後交通動線：</strong>${(g.transfers || []).map(t => `${esc(t.label)}：${esc(t.text)}`).join(' ｜ ')}</div>
+            <table class="print-table" style="margin-top:8px;">
+              <thead><tr><th style="width:6%;">#</th><th style="width:28%;">相關景點 / 車站</th><th style="width:14%;">類型</th><th style="width:22%;">距離估算</th><th style="width:30%;">行程備註</th></tr></thead>
+              <tbody>${poiRows}</tbody>
+            </table>
+            <div style="font-size:8pt; color:#64748B; margin-top:6px;">Google Maps：https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}</div>
+          </div>
+        `;
+      }).join('');
+      document.body.classList.add('print-all');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-all'), 400);
+    }
+
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!isFs) {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) {
+          Promise.resolve(req.call(el)).catch(() => showToast('📱 iPhone Safari 可點「分享 → 加入主畫面」以全螢幕開啟'));
+        } else {
+          showToast('📱 iPhone Safari 可點「分享 → 加入主畫面」以全螢幕開啟');
+        }
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) exit.call(document);
+      }
+    }
+
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => {
+      document.addEventListener(ev, () => {
+        const btn = document.getElementById('btnFullscreen');
+        if (!btn) return;
+        const nowFs = document.fullscreenElement || document.webkitFullscreenElement;
+        btn.textContent = nowFs ? '🗗 退出全螢幕' : '⛶ 全螢幕';
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight' && !isOverview) stepHotel(1);
+      if (e.key === 'ArrowLeft' && !isOverview) stepHotel(-1);
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFromMainStorage();
+      applyFilter();
+      loadGoogleMapsScript();
+    });
+  </script>
+</body>
+</html>
