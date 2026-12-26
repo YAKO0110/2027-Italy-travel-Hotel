@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>2027 義大利南部・阿瑪菲・西西里島｜住宿指南專頁 (無金鑰版)</title>
+  <title>2027 義大利南部・阿瑪菲・西西里島｜住宿指南專頁 (一間飯店一頁)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
@@ -508,11 +508,19 @@
 
     .map-status-note {
       font-size: 0.74rem;
-      color: var(--olive);
-      background: var(--olive-soft);
+      color: var(--text-muted);
+      background: #F3EFEA;
       padding: 4px 9px;
       border-radius: 6px;
       font-weight: 600;
+    }
+    .map-status-note.live {
+      color: #166534;
+      background: #DCFCE7;
+    }
+    .map-status-note.warn {
+      color: #92400E;
+      background: #FEF3C7;
     }
 
     #hotelMapCanvas,
@@ -803,7 +811,7 @@
     <div class="container header-top">
       <div class="title-group">
         <h1>🏨 2027 義大利南部・阿瑪菲・西西里島｜住宿指南專頁</h1>
-        <p>2027/06/11 (五) – 06/26 (六) ｜ 13 晚飯店公寓 ＋ 1 晚夜行臥鋪火車渡輪 ｜ 一間飯店一頁・免金鑰雙地圖查詢</p>
+        <p>2027/06/11 (五) – 06/26 (六) ｜ 13 晚飯店公寓 ＋ 1 晚夜行臥鋪火車渡輪 ｜ 一間飯店一頁・Google Maps 景點距離查詢</p>
       </div>
       <div class="action-bar">
         <button class="btn btn-outline-light" id="btnToggleView" onclick="toggleOverview()">📑 目錄總覽</button>
@@ -867,6 +875,7 @@
     // 與主行程網頁共用同一個 localStorage Key，同網域下自動同步金額、確認編號與匯率
     const STORAGE_KEY = 'EUR_2027_MIL_SIL_MIL_V3_NAPOLI_south0616';
     const CUSTOM_LOC_KEY = 'EUR_2027_HOTEL_CUSTOM_LOCATIONS_V2';
+    const GMAPS_KEY = 'AIzaSyCGAWGsG24QvzX-hKL-oLSUAw1PZVhyd88';
     const DEFAULT_RATES = { EUR: 35.36, JPY: 0.205, TWD: 1 };
 
     const DEFAULT_HOTELS = [
@@ -1102,7 +1111,7 @@
         noElevatorFlag: true,
         intro: 'D11 結束卡塔尼亞魚市場散策後，傍晚搭 SAIS 直達巴士提前進駐西西里首府巴勒莫，讓 D12 一早能從容走訪諾曼王宮、巴勒莫主教座堂、四首歌廣場與馬西莫劇院。',
         highlights: ['3間不同房型(含特大床&陽台)', '含早餐', '無電梯注意'],
-        alert: '⚠️ 無電梯提醒：行程註記「無電梯」，大行李建議出發前先準備簡易搬運；由於「White」為常見短字名稱，建議在下方微調欄貼上 Booking 訂單的完整英文門牌重新定位。',
+        alert: '⚠️ 無電梯提醒：行程註記「無電梯」，大行李建議出發前先準備簡易搬運；由於「White」為常見短字名稱，若定位有偏差，請在下方微調欄貼上 Booking 訂單的完整英文門牌重新定位。',
         paymentNote: '含早餐｜確認編號 6651.509.514｜免費取消至 2027/06/19 前',
         transfers: [
           { label: 'D11 抵達', text: '18:00 卡塔尼亞搭 SAIS 直達巴士（約 2h40m，t13 估 €90），約 20:40 抵巴勒莫中央車站旁。' },
@@ -1125,7 +1134,7 @@
         mapQuery: 'Easylife Milano Schiaparelli 2 Centrale, Milan, Italy',
         approxLat: 45.4878, approxLng: 9.2054, approxZoom: 13,
         noElevatorFlag: false,
-        intro: '旅程最後 3 晚的米蘭大本營，6 位成人共用整套公寓並附廚房、洗衣機與露台，非常適合洗衣服與整理戰利品。鄰近米蘭中央車站，D14 搭區間火車往返科莫湖很方便。',
+        intro: '旅程最後 3 晚的米蘭大本營，6 位成人共用整套公寓並附廚房、洗衣機與露台，適合洗衣服與整理戰利品。鄰近米蘭中央車站，D14 搭區間火車往返科莫湖很方便。',
         highlights: ['整套 6 人公寓', '附廚房／洗衣機／露台', '連住 3 晚免搬家'],
         alert: '⚠️ 入住注意事項：不含早餐，且行程備註「需簽租賃協議」；出發前務必先完成線上簽署並確認 21:30 後的夜間自助入住或領鑰匙流程（AZ1790 預計 20:55 抵 LIN）。',
         paymentNote: '無早餐｜3 晚合計 EUR 1,211.96（約每人 NT$ 7,142）｜免費取消至 2027/06/15 前',
@@ -1146,7 +1155,7 @@
       }
     };
 
-    // State
+    // App State
     let rates = { ...DEFAULT_RATES };
     let hotels = [];
     let filteredHotels = [];
@@ -1156,11 +1165,18 @@
     let isOverview = false;
     let selectedPoiIdx = 0;
 
-    // Map State (Zero API Key)
-    let customLocations = loadCustomLocations(); // { [hotelId]: { query, lat, lng, label } }
-    let lfMapObj = null;
-    let mapEngine = 'leaflet'; // 'leaflet' | 'gmap'
+    // Map State (Google Maps JS API + Leaflet OSM + Google Embed Fallback)
+    let customLocations = loadCustomLocations();
+    let mapEngine = 'google'; // 'google' | 'leaflet' | 'iframe'
     let currentMapType = 'roadmap'; // 'roadmap' | 'terrain' | 'hybrid'
+    let gmapsLoaded = false;
+    let gmapsFailed = false;
+    let gmapObj = null;
+    let gMarkers = [];
+    let gLine = null;
+    let gInfo = null;
+    let lfMapObj = null;
+    let resolvedCache = {}; // { [hotelId]: { hotel: { lat, lng, address, rating, live }, pois: [{ lat, lng, distText, durText, live }] } }
 
     function loadCustomLocations() {
       try {
@@ -1174,16 +1190,27 @@
       try { localStorage.setItem(CUSTOM_LOC_KEY, JSON.stringify(customLocations)); } catch {}
     }
 
-    function getHotelCoord(h, g) {
-      const custom = customLocations[h.id];
-      if (custom && typeof custom.lat === 'number' && typeof custom.lng === 'number') {
-        return { lat: custom.lat, lng: custom.lng, label: custom.label || custom.query, isCustom: true };
-      }
-      return { lat: g.approxLat, lng: g.approxLng, label: '區域參考座標', isCustom: false };
+    function readCustomLoc(id) {
+      const raw = customLocations[id];
+      if (!raw) return null;
+      if (typeof raw === 'string') return { query: raw, label: raw };
+      return raw;
     }
 
     function getHotelQuery(h, g) {
-      return customLocations[h.id]?.query || g.mapQuery;
+      return readCustomLoc(h.id)?.query || g.mapQuery;
+    }
+
+    function getHotelBaseCoord(h, g) {
+      const live = resolvedCache[h.id]?.hotel;
+      if (live && typeof live.lat === 'number' && typeof live.lng === 'number') {
+        return { lat: live.lat, lng: live.lng, label: live.address || h.name, live: true, isCustom: !!readCustomLoc(h.id) };
+      }
+      const c = readCustomLoc(h.id);
+      if (c && typeof c.lat === 'number' && typeof c.lng === 'number') {
+        return { lat: c.lat, lng: c.lng, label: c.label || c.query, live: false, isCustom: true };
+      }
+      return { lat: g.approxLat, lng: g.approxLng, label: '區域參考座標', live: false, isCustom: !!c };
     }
 
     function loadFromMainStorage() {
@@ -1435,6 +1462,13 @@
     }
 
     function renderDetailPage() {
+      // 重建 DOM 前釋放舊的地圖實例，避免指向已被移除的容器
+      if (lfMapObj) { try { lfMapObj.remove(); } catch {} lfMapObj = null; }
+      gmapObj = null;
+      gMarkers = [];
+      gLine = null;
+      gInfo = null;
+
       const container = document.getElementById('detailContent');
       const tabsEl = document.getElementById('pageTabs');
 
@@ -1453,7 +1487,8 @@
       const twd = toTWD(h.amount, h.currency);
       const isPending = h.status !== 'confirmed';
       const activeQuery = getHotelQuery(h, g);
-      const coord = getHotelCoord(h, g);
+      const coord = getHotelBaseCoord(h, g);
+      const cache = resolvedCache[h.id];
 
       document.getElementById('pageIndicator').textContent = `第 ${idx + 1} / ${filteredHotels.length} 頁（${h.id}）`;
       document.getElementById('btnPrev').disabled = idx <= 0;
@@ -1470,18 +1505,26 @@
       }).join('');
 
       const gmapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeQuery)}`;
-      const addrDisplay = coord.isCustom
-        ? `📍 自訂定位：${esc(coord.label)}`
-        : `📍 定位關鍵字：${esc(activeQuery)}`;
+      let addrDisplay = `📍 定位查詢關鍵字：${esc(activeQuery)}`;
+      if (cache?.hotel?.address) {
+        addrDisplay = `📍 ${esc(cache.hotel.address)}${cache.hotel.rating ? ` ★ ${cache.hotel.rating}` : ''}`;
+      } else if (coord.isCustom) {
+        addrDisplay = `📍 自訂定位：${esc(coord.label)}`;
+      }
 
       const amountHtml = (h.id === 's7' && Number(h.amount) === 0)
         ? `<span class="price-highlight">EUR 0（住宿表未填）</span><div style="font-size:0.77rem;color:var(--text-muted);">交通表 t10 另估 €540（約 NT$ ${fmtNum(toTWD(540, 'EUR'))}／每人 NT$ ${fmtNum(toTWD(540, 'EUR') / 6)}）</div>`
         : `<span class="price-highlight">${fmtOrig(h.amount, h.currency)} ≈ NT$ ${fmtNum(twd)}</span><div style="font-size:0.77rem;color:var(--text-muted);">每人均攤約 NT$ ${fmtNum(twd / 6)}（÷ 6 人）</div>`;
 
       const poiListHtml = (g.pois || []).map((p, pIdx) => {
+        const pInfo = cache?.pois?.[pIdx];
         const approxDist = haversineKm(coord.lat, coord.lng, p.lat, p.lng);
         const modeHint = p.mode === 'WALKING' ? '建議步行' : (p.mode === 'TRANSIT' ? '大眾運輸' : '建議開車');
-        const distLine = `${formatDistApprox(approxDist)}（${modeHint}｜實際路線距離請點導航）`;
+        let distLine = `${formatDistApprox(approxDist)}（${modeHint}｜區域參考座標估算）`;
+        if (pInfo?.distText) {
+          const modeLabel = p.mode === 'WALKING' ? '步行' : (p.mode === 'TRANSIT' ? '車程參考' : '開車');
+          distLine = `✅ ${modeLabel} ${pInfo.distText}${pInfo.durText ? `・約 ${pInfo.durText}` : ''}`;
+        }
         const dirMode = p.mode === 'WALKING' ? 'walking' : (p.mode === 'TRANSIT' ? 'transit' : 'driving');
         const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(activeQuery)}&destination=${encodeURIComponent(p.query)}&travelmode=${dirMode}`;
 
@@ -1516,7 +1559,7 @@
                 <span>🏷️ ${esc(g.type)}</span>
               </div>
               <div class="hero-address">
-                <span>${addrDisplay}</span>
+                <span id="liveAddressText">${addrDisplay}</span>
                 <a class="btn btn-outline-light btn-sm" href="${gmapsSearchUrl}" target="_blank" rel="noopener">🌐 Google Maps 開啟 ↗</a>
               </div>
             </div>
@@ -1534,7 +1577,7 @@
                   <div class="info-label">訂購 / 確認編號</div>
                   <div class="info-val mono" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                     <span>${h.code ? esc(h.code) : '尚未填寫'}</span>
-                    ${h.code ? `<button class="btn btn-secondary btn-sm no-print" style="padding:2px 7px;" onclick="copyText('${esc(h.code)}', '已複製確認編號')">複製</button>` : ''}
+                    ${h.code ? `<button class="btn btn-secondary btn-sm no-print" style="padding:2px 7px;" onclick="copyHotelCode('${h.id}')">複製</button>` : ''}
                   </div>
                 </div>
                 <div class="info-cell">
@@ -1572,16 +1615,17 @@
             </div>
           </div>
 
-          <!-- 右欄：免金鑰雙地圖 + 相對景點距離 -->
+          <!-- 右欄：Google Maps JS API + OSM／嵌入雙備援 -->
           <div class="card">
             <div class="section-subtitle">
               <span>🗺️ 地理位置與周邊景點距離</span>
-              <span class="map-status-note" id="mapStatusNote">免 API 金鑰版</span>
+              <span class="map-status-note" id="mapStatusNote">地圖載入中...</span>
             </div>
 
             <div class="map-engine-tabs no-print">
-              <button class="btn btn-secondary btn-sm ${mapEngine === 'leaflet' ? 'active' : ''}" id="btnEngLeaflet" onclick="switchMapEngine('leaflet')">🗺️ 互動多點地圖</button>
-              <button class="btn btn-secondary btn-sm ${mapEngine === 'gmap' ? 'active' : ''}" id="btnEngGmap" onclick="switchMapEngine('gmap')">🌐 Google 地圖嵌入</button>
+              <button class="btn btn-secondary btn-sm ${mapEngine === 'google' ? 'active' : ''}" id="btnEngGoogle" onclick="switchMapEngine('google')">📍 Google Maps API</button>
+              <button class="btn btn-secondary btn-sm ${mapEngine === 'leaflet' ? 'active' : ''}" id="btnEngLeaflet" onclick="switchMapEngine('leaflet')">🗺️ 互動地圖 (OSM)</button>
+              <button class="btn btn-secondary btn-sm ${mapEngine === 'iframe' ? 'active' : ''}" id="btnEngIframe" onclick="switchMapEngine('iframe')">🌐 Google 嵌入</button>
             </div>
 
             <div class="map-toolbar no-print">
@@ -1602,12 +1646,12 @@
               <div class="repin-row no-print">
                 <input type="text" id="repinInput" value="${esc(activeQuery)}" placeholder="貼上完整英文地址或飯店名稱後重新定位..." />
                 <button class="btn btn-secondary btn-sm" onclick="repinHotel('${h.id}')">重新定位</button>
-                ${customLocations[h.id] ? `<button class="btn btn-secondary btn-sm" onclick="resetHotelPin('${h.id}')">還原</button>` : ''}
+                ${readCustomLoc(h.id) ? `<button class="btn btn-secondary btn-sm" onclick="resetHotelPin('${h.id}')">還原</button>` : ''}
               </div>
             `}
 
             <div class="section-subtitle" style="margin-top:4px;">
-              <span>📍 相對景點與車站距離（點擊在地圖標示／切換）</span>
+              <span>📍 相對景點與車站距離（點擊在地圖標示／連線）</span>
               <span style="font-size:0.74rem; color:var(--text-muted); font-weight:600;">${(g.pois || []).length} 個關聯點</span>
             </div>
             <div class="poi-list" id="poiListContainer">${poiListHtml}</div>
@@ -1618,12 +1662,34 @@
       setTimeout(() => renderActiveMap(h, g), 30);
     }
 
+    function updateEngineTabUI() {
+      document.getElementById('btnEngGoogle')?.classList.toggle('active', mapEngine === 'google');
+      document.getElementById('btnEngLeaflet')?.classList.toggle('active', mapEngine === 'leaflet');
+      document.getElementById('btnEngIframe')?.classList.toggle('active', mapEngine === 'iframe');
+    }
+
+    function setStatusNote(text, mode) {
+      const note = document.getElementById('mapStatusNote');
+      if (!note) return;
+      note.textContent = text;
+      note.classList.remove('live', 'warn');
+      if (mode) note.classList.add(mode);
+    }
+
     async function repinHotel(hotelId) {
       const input = document.getElementById('repinInput');
       const val = input ? input.value.trim() : '';
       if (!val) return;
       customLocations[hotelId] = { query: val, label: val };
       saveCustomLocations();
+      delete resolvedCache[hotelId];
+
+      if (mapEngine === 'google' && gmapsLoaded && !gmapsFailed) {
+        showToast('已更新查詢關鍵字，Google Maps 重新定位中...');
+        renderDetailPage();
+        return;
+      }
+
       showToast('正在透過 OpenStreetMap 搜尋座標...');
       try {
         const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(val)}`);
@@ -1649,43 +1715,53 @@
     function resetHotelPin(hotelId) {
       delete customLocations[hotelId];
       saveCustomLocations();
+      delete resolvedCache[hotelId];
       showToast('已還原預設查詢位置');
       renderDetailPage();
     }
 
     function switchMapEngine(engine) {
+      if (engine === 'google' && gmapsFailed) {
+        showToast('⚠️ 目前 API 金鑰驗證未通過，請改用 OSM 或 Google 嵌入');
+      }
       mapEngine = engine;
+      updateEngineTabUI();
       const h = hotels.find(x => x.id === currentHotelId);
-      if (!h) return;
-      document.getElementById('btnEngLeaflet')?.classList.toggle('active', engine === 'leaflet');
-      document.getElementById('btnEngGmap')?.classList.toggle('active', engine === 'gmap');
-      renderActiveMap(h, getGuide(h));
+      if (h) renderActiveMap(h, getGuide(h));
     }
 
     function switchMapType(type) {
       currentMapType = type;
-      if (mapEngine !== 'leaflet') {
-        mapEngine = 'leaflet';
-        document.getElementById('btnEngLeaflet')?.classList.add('active');
-        document.getElementById('btnEngGmap')?.classList.remove('active');
+      if (mapEngine === 'iframe') {
+        mapEngine = (gmapsLoaded && !gmapsFailed) ? 'google' : 'leaflet';
+        updateEngineTabUI();
       }
       const btns = document.querySelectorAll('.map-mode-btns .btn');
       const idxMap = { roadmap: 0, terrain: 1, hybrid: 2 };
       btns.forEach((b, i) => b.classList.toggle('active', i === idxMap[type]));
+
       const h = hotels.find(x => x.id === currentHotelId);
-      if (h) renderActiveMap(h, getGuide(h));
+      if (!h) return;
+      if (mapEngine === 'google' && gmapObj && gmapsLoaded && !gmapsFailed) {
+        gmapObj.setMapTypeId(type);
+      } else {
+        renderLeafletMap(h, getGuide(h));
+      }
     }
 
     function focusHotelPin() {
       const h = hotels.find(x => x.id === currentHotelId);
       if (!h) return;
       const g = getGuide(h);
-      if (mapEngine === 'gmap') {
+      if (mapEngine === 'iframe') {
         updateGmapIframe(getHotelQuery(h, g), g.approxZoom || 15);
         return;
       }
-      if (lfMapObj) {
-        const coord = getHotelCoord(h, g);
+      const coord = getHotelBaseCoord(h, g);
+      if (mapEngine === 'google' && gmapObj && gmapsLoaded && !gmapsFailed) {
+        gmapObj.panTo({ lat: coord.lat, lng: coord.lng });
+        gmapObj.setZoom(g.approxZoom || 14);
+      } else if (lfMapObj) {
         lfMapObj.flyTo([coord.lat, coord.lng], g.approxZoom || 14, { duration: 0.6 });
       }
     }
@@ -1696,9 +1772,24 @@
       if (!h) return;
       const g = getGuide(h);
       document.querySelectorAll('.poi-item').forEach((el, idx) => el.classList.toggle('selected', idx === pIdx));
-      if (mapEngine === 'gmap') {
+      if (mapEngine === 'iframe') {
         const sel = g.pois?.[pIdx];
         if (sel) updateGmapIframe(sel.query, 15);
+      } else if (mapEngine === 'google' && gmapObj && gmapsLoaded && !gmapsFailed) {
+        drawGoogleMarkersAndLines(h, g, false);
+        const mk = gMarkers[g.isTrain ? pIdx : pIdx + 1];
+        const sel = g.pois?.[pIdx];
+        if (mk && sel && gInfo) {
+          const coord = getHotelBaseCoord(h, g);
+          const pInfo = resolvedCache[h.id]?.pois?.[pIdx];
+          const dTxt = g.isTrain
+            ? ''
+            : (pInfo?.distText
+              ? `${pInfo.distText}${pInfo.durText ? `（約 ${pInfo.durText}）` : ''}`
+              : formatDistApprox(haversineKm(coord.lat, coord.lng, sel.lat, sel.lng)));
+          gInfo.setContent(`<div style="font-size:13px;"><strong>${pIdx + 1}. ${esc(sel.name)}</strong><div style="color:#555;margin-top:2px;">${esc(sel.note)}</div>${dTxt ? `<div style="color:#4A6B53;font-weight:700;margin-top:3px;">距離：${esc(dTxt)}</div>` : ''}</div>`);
+          gInfo.open(gmapObj, mk);
+        }
       } else {
         renderLeafletMap(h, g);
       }
@@ -1710,36 +1801,342 @@
       iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom || 15}&hl=zh-TW&output=embed`;
     }
 
-    function renderActiveMap(h, g) {
-      const lfEl = document.getElementById('hotelMapCanvas');
-      const gmWrap = document.getElementById('gmapIframeWrap');
-      const note = document.getElementById('mapStatusNote');
-      if (!lfEl || !gmWrap) return;
+    // ============ Google Maps JS API Loader & Auth Fallback ============
+    window.onGoogleMapsReady = function () {
+      if (window.google && window.google.maps) {
+        gmapsLoaded = true;
+        const h = hotels.find(x => x.id === currentHotelId);
+        if (h && !isOverview && mapEngine === 'google') {
+          renderActiveMap(h, getGuide(h));
+        }
+      }
+    };
 
-      if (mapEngine === 'gmap') {
-        lfEl.style.display = 'none';
+    window.gm_authFailure = function () {
+      gmapsFailed = true;
+      gmapsLoaded = false;
+      if (mapEngine === 'google') {
+        mapEngine = 'leaflet';
+        updateEngineTabUI();
+        const h = hotels.find(x => x.id === currentHotelId);
+        if (h && !isOverview) renderActiveMap(h, getGuide(h));
+        setStatusNote('金鑰授權未通過，已切換至 OpenStreetMap', 'warn');
+        showToast('⚠️ Google Maps 金鑰授權失敗，已自動切換為 OpenStreetMap');
+      }
+    };
+
+    function loadGoogleMapsScript() {
+      const s = document.createElement('script');
+      s.src = `https://maps.googleapis.com/maps/api/js?key=${GMAPS_KEY}&language=zh-TW&libraries=places&callback=onGoogleMapsReady`;
+      s.async = true;
+      s.defer = true;
+      s.onerror = () => {
+        gmapsFailed = true;
+        if (mapEngine === 'google') {
+          mapEngine = 'leaflet';
+          updateEngineTabUI();
+          const h = hotels.find(x => x.id === currentHotelId);
+          if (h && !isOverview) renderActiveMap(h, getGuide(h));
+          setStatusNote('無法載入 Google Maps，已切換 OpenStreetMap', 'warn');
+        }
+      };
+      document.head.appendChild(s);
+    }
+
+    function renderActiveMap(h, g) {
+      const canvasEl = document.getElementById('hotelMapCanvas');
+      const gmWrap = document.getElementById('gmapIframeWrap');
+      if (!canvasEl || !gmWrap) return;
+
+      if (mapEngine === 'iframe') {
+        if (lfMapObj) { try { lfMapObj.remove(); } catch {} lfMapObj = null; }
+        canvasEl.style.display = 'none';
         gmWrap.style.display = 'block';
-        const q = getHotelQuery(h, g);
-        updateGmapIframe(q, g.approxZoom || 15);
-        if (note) note.textContent = 'Google 地圖嵌入（免 API 金鑰）';
+        updateGmapIframe(getHotelQuery(h, g), g.approxZoom || 15);
+        setStatusNote('Google 地圖嵌入模式（免金鑰）', '');
+        return;
+      }
+
+      gmWrap.style.display = 'none';
+      canvasEl.style.display = 'block';
+
+      if (mapEngine === 'google' && gmapsLoaded && !gmapsFailed && window.google && window.google.maps) {
+        renderGoogleMap(h, g);
       } else {
-        gmWrap.style.display = 'none';
-        lfEl.style.display = 'block';
         renderLeafletMap(h, g);
-        if (note) {
-          note.textContent = g.isTrain
-            ? '🚆 臥鋪火車渡輪路線示意（OpenStreetMap）'
-            : 'OpenStreetMap 互動多點標示（免 API 金鑰）';
+        if (mapEngine === 'google' && !gmapsFailed) {
+          setStatusNote('Google Maps 載入中，暫顯示 OpenStreetMap', '');
+        } else if (gmapsFailed) {
+          setStatusNote('金鑰授權未通過，已切換 OpenStreetMap', 'warn');
+        } else {
+          setStatusNote(g.isTrain ? '🚆 臥鋪火車渡輪路線示意（OSM）' : 'OpenStreetMap 互動地圖', '');
         }
       }
     }
 
+    function renderGoogleMap(h, g) {
+      const el = document.getElementById('hotelMapCanvas');
+      if (!el) return;
+      if (lfMapObj) { try { lfMapObj.remove(); } catch {} lfMapObj = null; }
+
+      const cache = resolvedCache[h.id];
+      const coord = getHotelBaseCoord(h, g);
+
+      gmapObj = new google.maps.Map(el, {
+        center: { lat: coord.lat, lng: coord.lng },
+        zoom: g.approxZoom || 13,
+        mapTypeId: currentMapType,
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: true
+      });
+      gInfo = new google.maps.InfoWindow();
+
+      drawGoogleMarkersAndLines(h, g, true);
+
+      if (g.isTrain) {
+        setStatusNote('🚆 臥鋪火車渡輪路線（Google Maps）', 'live');
+        return;
+      }
+
+      if (cache?.hotel?.live) {
+        setStatusNote('✅ Google Maps 即時定位與路線距離', 'live');
+        return;
+      }
+
+      const activeQuery = getHotelQuery(h, g);
+      const tryGeocoder = () => {
+        const geocoder = new google.maps.Geocoder();
+        geocoder.geocode({ address: activeQuery }, (gRes, gStatus) => {
+          if (gStatus === 'OK' && gRes && gRes[0]?.geometry?.location) {
+            const loc = gRes[0].geometry.location;
+            const resolvedHotel = {
+              lat: loc.lat(),
+              lng: loc.lng(),
+              address: gRes[0].formatted_address || '',
+              name: h.name,
+              rating: null,
+              live: true
+            };
+            resolvedCache[h.id] = { hotel: resolvedHotel, pois: (g.pois || []).map(p => ({ lat: p.lat, lng: p.lng, live: false })) };
+            if (currentHotelId === h.id && !isOverview && mapEngine === 'google') {
+              updateHotelLiveAddressDOM(resolvedHotel);
+              drawGoogleMarkersAndLines(h, g, true);
+              queryDistancesForHotel(h, g, resolvedHotel);
+            }
+          } else {
+            setStatusNote('區域參考座標（Places/Geocoder 未啟用或查無結果）', 'warn');
+          }
+        });
+      };
+
+      if (google.maps.places) {
+        try {
+          const ps = new google.maps.places.PlacesService(gmapObj);
+          ps.findPlaceFromQuery({
+            query: activeQuery,
+            fields: ['name', 'geometry', 'formatted_address', 'rating']
+          }, (results, status) => {
+            if (status === google.maps.places.PlacesServiceStatus.OK && results && results[0]?.geometry?.location) {
+              const loc = results[0].geometry.location;
+              const resolvedHotel = {
+                lat: loc.lat(),
+                lng: loc.lng(),
+                address: results[0].formatted_address || '',
+                name: results[0].name || h.name,
+                rating: results[0].rating || null,
+                live: true
+              };
+              resolvedCache[h.id] = { hotel: resolvedHotel, pois: (g.pois || []).map(p => ({ lat: p.lat, lng: p.lng, live: false })) };
+              if (currentHotelId === h.id && !isOverview && mapEngine === 'google') {
+                updateHotelLiveAddressDOM(resolvedHotel);
+                drawGoogleMarkersAndLines(h, g, true);
+                queryDistancesForHotel(h, g, resolvedHotel);
+              }
+            } else {
+              tryGeocoder();
+            }
+          });
+        } catch {
+          tryGeocoder();
+        }
+      } else {
+        tryGeocoder();
+      }
+    }
+
+    function queryDistancesForHotel(h, g, resolvedHotel) {
+      if (!window.google || !google.maps.DistanceMatrixService || !g.pois?.length) return;
+      try {
+        const origin = new google.maps.LatLng(resolvedHotel.lat, resolvedHotel.lng);
+        const dm = new google.maps.DistanceMatrixService();
+        ['WALKING', 'DRIVING'].forEach(modeKey => {
+          const idxs = g.pois
+            .map((p, idx) => ({ p, idx }))
+            .filter(x => (modeKey === 'WALKING' ? x.p.mode === 'WALKING' : x.p.mode !== 'WALKING'));
+          if (!idxs.length) return;
+          const dests = idxs.map(x => new google.maps.LatLng(x.p.lat, x.p.lng));
+          dm.getDistanceMatrix({
+            origins: [origin],
+            destinations: dests,
+            travelMode: google.maps.TravelMode[modeKey]
+          }, (resp, status) => {
+            if (status !== 'OK' || !resp?.rows?.[0]?.elements) return;
+            idxs.forEach((x, k) => {
+              const el = resp.rows[0].elements[k];
+              if (el?.status === 'OK' && resolvedCache[h.id]?.pois?.[x.idx]) {
+                resolvedCache[h.id].pois[x.idx].distText = el.distance?.text || '';
+                resolvedCache[h.id].pois[x.idx].durText = el.duration?.text || '';
+                resolvedCache[h.id].pois[x.idx].live = true;
+              }
+            });
+            if (currentHotelId === h.id && !isOverview) {
+              refreshPoiDistDOM(h, g);
+            }
+          });
+        });
+      } catch {}
+    }
+
+    function updateHotelLiveAddressDOM(resolvedHotel) {
+      const addrEl = document.getElementById('liveAddressText');
+      if (addrEl && resolvedHotel.address) {
+        addrEl.textContent = `📍 ${resolvedHotel.address}${resolvedHotel.rating ? ` ★ ${resolvedHotel.rating}` : ''}`;
+      }
+      setStatusNote('✅ Google Maps 即時定位與路線距離', 'live');
+    }
+
+    function refreshPoiDistDOM(h, g) {
+      const cache = resolvedCache[h.id];
+      const items = document.querySelectorAll('#poiListContainer .poi-item');
+      items.forEach((el, pIdx) => {
+        const pInfo = cache?.pois?.[pIdx];
+        const distEl = el.querySelector('.poi-dist');
+        if (distEl && pInfo?.distText) {
+          const modeLabel = g.pois[pIdx].mode === 'WALKING' ? '步行' : (g.pois[pIdx].mode === 'TRANSIT' ? '車程參考' : '開車');
+          distEl.textContent = `✅ ${modeLabel} ${pInfo.distText}${pInfo.durText ? `・約 ${pInfo.durText}` : ''}`;
+        }
+      });
+    }
+
+    function drawGoogleMarkersAndLines(h, g, shouldFitBounds) {
+      gMarkers.forEach(m => m.setMap(null));
+      gMarkers = [];
+      if (gLine) { gLine.setMap(null); gLine = null; }
+
+      const cache = resolvedCache[h.id];
+      const bounds = new google.maps.LatLngBounds();
+
+      if (g.isTrain) {
+        const path = (g.pois || []).map(p => ({ lat: p.lat, lng: p.lng }));
+        gLine = new google.maps.Polyline({
+          path,
+          geodesic: true,
+          strokeColor: '#7C3AED',
+          strokeOpacity: 0.9,
+          strokeWeight: 4,
+          map: gmapObj
+        });
+        (g.pois || []).forEach((p, idx) => {
+          const pos = { lat: p.lat, lng: p.lng };
+          bounds.extend(pos);
+          const mk = new google.maps.Marker({
+            position: pos,
+            map: gmapObj,
+            title: p.name,
+            label: { text: String(idx + 1), color: '#FFF', fontWeight: 'bold', fontSize: '12px' },
+            icon: {
+              path: google.maps.SymbolPath.CIRCLE,
+              scale: idx === selectedPoiIdx ? 13 : 11,
+              fillColor: idx === selectedPoiIdx ? '#C85A32' : '#6D28D9',
+              fillOpacity: 1,
+              strokeColor: '#FFF',
+              strokeWeight: 2.5
+            }
+          });
+          mk.addListener('click', () => {
+            selectedPoiIdx = idx;
+            document.querySelectorAll('.poi-item').forEach((node, i) => node.classList.toggle('selected', i === idx));
+            gInfo.setContent(`<div style="font-size:13px;"><strong>${esc(p.name)}</strong><div style="color:#555;margin-top:3px;">${esc(p.note)}</div></div>`);
+            gInfo.open(gmapObj, mk);
+          });
+          gMarkers.push(mk);
+        });
+        if (shouldFitBounds && !bounds.isEmpty()) gmapObj.fitBounds(bounds, 40);
+        return;
+      }
+
+      const coord = getHotelBaseCoord(h, g);
+      const hPos = { lat: coord.lat, lng: coord.lng };
+      bounds.extend(hPos);
+
+      const hotelMk = new google.maps.Marker({
+        position: hPos,
+        map: gmapObj,
+        title: h.name,
+        zIndex: 999,
+        label: { text: '宿', color: '#FFF', fontWeight: 'bold', fontSize: '12px' },
+        icon: {
+          path: google.maps.SymbolPath.CIRCLE,
+          scale: 15,
+          fillColor: '#EA4335',
+          fillOpacity: 1,
+          strokeColor: '#FFF',
+          strokeWeight: 3
+        }
+      });
+      hotelMk.addListener('click', () => {
+        gInfo.setContent(`<div style="font-size:13px;"><strong>🏨 ${esc(h.name)}</strong><div style="color:#555;margin-top:3px;">${esc(cache?.hotel?.address || h.city)}</div></div>`);
+        gInfo.open(gmapObj, hotelMk);
+      });
+      gMarkers.push(hotelMk);
+
+      (g.pois || []).forEach((p, idx) => {
+        const pPos = { lat: cache?.pois?.[idx]?.lat ?? p.lat, lng: cache?.pois?.[idx]?.lng ?? p.lng };
+        bounds.extend(pPos);
+        const mk = new google.maps.Marker({
+          position: pPos,
+          map: gmapObj,
+          title: p.name,
+          label: { text: String(idx + 1), color: '#FFF', fontWeight: 'bold', fontSize: '11px' },
+          icon: {
+            path: google.maps.SymbolPath.CIRCLE,
+            scale: idx === selectedPoiIdx ? 13 : 11,
+            fillColor: idx === selectedPoiIdx ? '#C85A32' : '#1B365D',
+            fillOpacity: 1,
+            strokeColor: '#FFF',
+            strokeWeight: 2
+          }
+        });
+        mk.addListener('click', () => {
+          selectPoi(idx);
+        });
+        gMarkers.push(mk);
+      });
+
+      const selPoi = g.pois?.[selectedPoiIdx];
+      if (selPoi) {
+        const pPos = { lat: cache?.pois?.[selectedPoiIdx]?.lat ?? selPoi.lat, lng: cache?.pois?.[selectedPoiIdx]?.lng ?? selPoi.lng };
+        gLine = new google.maps.Polyline({
+          path: [hPos, pPos],
+          strokeColor: '#C85A32',
+          strokeOpacity: 0,
+          icons: [{ icon: { path: 'M 0,-1 0,1', strokeOpacity: 0.9, scale: 3 }, offset: '0', repeat: '12px' }],
+          strokeWeight: 3,
+          map: gmapObj
+        });
+      }
+
+      if (shouldFitBounds && !bounds.isEmpty()) gmapObj.fitBounds(bounds, 44);
+    }
+
+    // ============ Leaflet OSM Fallback ============
     function renderLeafletMap(h, g) {
       const el = document.getElementById('hotelMapCanvas');
       if (!el || typeof L === 'undefined') return;
       if (lfMapObj) { try { lfMapObj.remove(); } catch {} lfMapObj = null; }
 
-      const coord = getHotelCoord(h, g);
+      const coord = getHotelBaseCoord(h, g);
       lfMapObj = L.map(el, { center: [coord.lat, coord.lng], zoom: g.approxZoom || 13 });
 
       const tileUrl = currentMapType === 'terrain'
@@ -1832,6 +2229,11 @@
       document.body.removeChild(ta);
     }
 
+    function copyHotelCode(id) {
+      const h = hotels.find(x => x.id === id);
+      if (h && h.code) copyText(h.code, '已複製確認編號');
+    }
+
     function copyBookingSummary(id) {
       const h = hotels.find(x => x.id === id);
       if (!h) return;
@@ -1874,6 +2276,7 @@
               return { ...def, ...h };
             });
             updateSyncChip('已匯入 JSON');
+            resolvedCache = {};
             applyFilter();
             showToast('📥 已成功匯入最新住宿與匯率資料');
           } else {
@@ -1900,9 +2303,14 @@
         const g = getGuide(h);
         const twd = toTWD(h.amount, h.currency);
         const q = getHotelQuery(h, g);
-        const coord = getHotelCoord(h, g);
+        const coord = getHotelBaseCoord(h, g);
+        const cache = resolvedCache[h.id];
+        const addr = cache?.hotel?.address || `Google Maps 查詢：${q}`;
         const poiRows = (g.pois || []).map((p, idx) => {
-          const dTxt = formatDistApprox(haversineKm(coord.lat, coord.lng, p.lat, p.lng));
+          const pInfo = cache?.pois?.[idx];
+          const dTxt = pInfo?.distText
+            ? `${pInfo.distText}${pInfo.durText ? `（約 ${pInfo.durText}）` : ''}`
+            : formatDistApprox(haversineKm(coord.lat, coord.lng, p.lat, p.lng));
           return `<tr><td>${idx + 1}</td><td><strong>${esc(p.name)}</strong></td><td>${esc(p.category)}</td><td>${esc(dTxt)}</td><td>${esc(p.note)}</td></tr>`;
         }).join('');
         return `
@@ -1910,7 +2318,7 @@
             <div class="print-sheet-header">
               <div style="font-size:9pt; opacity:0.9;">第 ${i + 1} / ${hotels.length} 頁｜${esc(h.id)}｜${esc(g.dayRange)}（${esc(h.dates)}，${h.nights} 晚）｜${esc(h.statusText)}</div>
               <div style="font-size:16pt; font-weight:800; margin-top:3px;">${esc(h.name)}</div>
-              <div style="font-size:9.5pt; margin-top:3px;">${esc(h.city)}｜Google Maps 查詢：${esc(q)}</div>
+              <div style="font-size:9.5pt; margin-top:3px;">${esc(h.city)}｜${esc(addr)}</div>
             </div>
             <table class="print-table">
               <tr><th style="width:18%;">確認編號</th><td style="width:32%; font-family:monospace;">${esc(h.code || '尚未填寫')}</td><th style="width:18%;">早餐</th><td style="width:32%;">${hasBreakfast(h.breakfast) ? '含早餐 (V)' : '不含早餐'}</td></tr>
@@ -1921,7 +2329,7 @@
             <p style="font-size:9.5pt; margin:8px 0;"><strong>住宿說明：</strong>${esc(g.intro)}</p>
             <div style="font-size:9.2pt; margin:6px 0;"><strong>前後交通動線：</strong>${(g.transfers || []).map(t => `${esc(t.label)}：${esc(t.text)}`).join(' ｜ ')}</div>
             <table class="print-table" style="margin-top:8px;">
-              <thead><tr><th style="width:6%;">#</th><th style="width:28%;">相關景點 / 車站</th><th style="width:14%;">類型</th><th style="width:22%;">直線距離估算</th><th style="width:30%;">行程備註</th></tr></thead>
+              <thead><tr><th style="width:6%;">#</th><th style="width:28%;">相關景點 / 車站</th><th style="width:14%;">類型</th><th style="width:22%;">距離估算</th><th style="width:30%;">行程備註</th></tr></thead>
               <tbody>${poiRows}</tbody>
             </table>
             <div style="font-size:8pt; color:#64748B; margin-top:6px;">Google Maps：https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}</div>
@@ -1971,6 +2379,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadFromMainStorage();
       applyFilter();
+      loadGoogleMapsScript();
     });
   </script>
 </body>
